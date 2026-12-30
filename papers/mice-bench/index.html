@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MICE-Bench</title>
+<meta name="author" content="Siqi Luo et al. · ICML 2026">
+<meta name="year" content="2026">
+<meta name="topic" content="Multi-reference image evaluation">
+<meta name="topic-zh" content="多参考图像生成与编辑评测">
+<meta name="subtitle" content="A benchmark for creating and editing with multiple visual references">
+<meta name="subtitle-zh" content="面向多参考图像创作与编辑的综合基准">
+<meta name="citation_title" content="MICE-Bench: A Challenging and Comprehensive Benchmark for Multi-Reference Image Creation and Editing">
+<meta name="theme" content="sphere">
+<meta name="cover" content="assets/MICE-teaser.png">
+<meta name="asset" content="assets/create_results.png">
+</head>
+<body>
+<section id="overview" class="screen intro mb-intro" data-label="Overview" data-label-zh="概览">
+  <div class="visual"><img class="cover" src="assets/MICE-teaser.png" alt="MICE-Bench teaser showing multi-reference image creation and editing examples"></div>
+  <div class="wrap layout"><div class="copy">
+    <div class="kicker"><span data-zh="多参考图像评测">Multi-reference image evaluation</span><i></i><span>ICML 2026</span></div>
+    <h1>MICE-Bench</h1>
+    <h2 data-zh="衡量模型能否真正理解并融合多张参考图像">Can a model faithfully combine concepts from multiple image references?</h2>
+    <p data-zh="MICE-Bench 评估图像生成系统能否从多张参考图中提取不同概念，并在图像创作与编辑任务中准确融合这些约束。">MICE-Bench evaluates whether image generation systems can faithfully combine heterogeneous concepts from multiple references across image creation and editing.</p>
+    <div class="actions">
+      <a class="primary" href="https://github.com/huayu-zheng/MICE-Bench/blob/main/docs/paper.pdf" target="_blank" rel="noopener noreferrer"><strong data-zh="阅读论文">Read paper</strong><span>PDF ↗</span></a>
+      <button class="link" data-go="benchmark"><span data-zh="探索基准">Explore benchmark</span></button>
+      <a class="link" href="https://github.com/huayu-zheng/MICE-Bench" target="_blank" rel="noopener noreferrer" data-zh="代码仓库">Code</a>
+      <button class="link" type="button" data-go="resources"><span data-zh="数据集信息">Dataset info</span></button>
+    </div>
+  </div></div>
+  <div class="wrap base"><div class="stats">
+    <div><b>3,119</b><span data-zh="测试案例">Test cases</span></div>
+    <div><b>13</b><span data-zh="评测模型">Evaluated models</span></div>
+    <div><b>7</b><span data-zh="视觉概念维度">Concept dimensions</span></div>
+  </div><button class="scroll" data-jump="1"><i></i><span data-zh="向下探索">Scroll to explore</span></button></div>
+</section>
+
+<section id="benchmark" class="screen mb-benchmark" data-label="Benchmark" data-label-zh="基准概览">
+  <div class="wrap reveal">
+    <div class="kicker" data-zh="基准概览">Benchmark at a glance</div>
+    <h2 data-zh="两条任务线，评估多概念融合能力">Two complementary tracks for multi-concept visual composition</h2>
+    <p class="mb-lead" data-zh="基准包含 3,119 个测试案例：1,872 个图像创作案例，以及 1,247 个图像编辑案例。创作任务的约束密度从 2 个概念延伸至 7 个概念。">The benchmark contains 3,119 cases: 1,872 creation cases and 1,247 editing cases. For creation, constraint density ranges from two to seven concepts.</p>
+    <div class="mb-stat-grid">
+      <article><span class="mb-number">1,872</span><h3 data-zh="图像创作">Image creation</h3><p data-zh="120 种概念组合；输入为 2–7 张参考图像与文本提示。">120 concept combinations; 2–7 reference images plus a prompt.</p><small data-zh="覆盖七种概念维度">Across seven concept dimensions</small></article>
+      <article><span class="mb-number">1,247</span><h3 data-zh="图像编辑">Image editing</h3><p data-zh="22 个原子子任务；输入为目标图像、1–4 张参考图像与编辑指令。">22 atomic subtasks; a target image, 1–4 references and an editing instruction.</p><small data-zh="包含局部与全局编辑">Local and global editing</small></article>
+    </div>
+  </div>
+</section>
+
+<section id="concepts" class="screen mb-concepts" data-label="Concepts" data-label-zh="概念维度">
+  <div class="wrap reveal">
+    <div class="kicker" data-zh="概念覆盖范围">Concept coverage</div>
+    <h2 data-zh="七种视觉概念，组合成更复杂的约束">Seven visual concepts form increasingly demanding constraints</h2>
+    <p class="mb-lead" data-zh="MICE-Bench 围绕七种概念维度组织多参考输入，检验模型是否能从不同图像中保留并组合指定信息。">MICE-Bench organizes multi-reference inputs around seven concept dimensions, testing whether models preserve and combine the intended information from different images.</p>
+    <div class="mb-concept-grid">
+      <article><h3>Identity</h3><p data-zh="人物或主体身份">Subject identity</p></article>
+      <article><h3>Object</h3><p data-zh="指定物体">Specified objects</p></article>
+      <article><h3>Style</h3><p data-zh="视觉表现风格">Visual style</p></article>
+      <article><h3>Scene</h3><p data-zh="空间环境与背景">Scene and setting</p></article>
+      <article><h3>Material</h3><p data-zh="材质与纹理">Material and texture</p></article>
+      <article><h3>Control</h3><p data-zh="姿态或结构条件">Pose or structural control</p></article>
+      <article><h3>Appearance</h3><p data-zh="服饰与外观">Clothing and appearance</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="tasks" class="screen mb-tasks" data-label="Task design" data-label-zh="任务设计">
+  <div class="wrap reveal">
+    <div class="kicker" data-zh="任务设计">Task design</div>
+    <h2 data-zh="创作与编辑：两种不同的多参考挑战">Creation and editing pose different multi-reference challenges</h2>
+    <div class="mb-tabs" role="tablist" aria-label="Benchmark task">
+      <button class="mb-tab is-active" type="button" role="tab" aria-selected="true" id="mb-tab-create" aria-controls="mb-task-panel" data-task="create" data-zh="图像创作">Image creation</button>
+      <button class="mb-tab" type="button" role="tab" aria-selected="false" id="mb-tab-edit" tabindex="-1" aria-controls="mb-task-panel" data-task="edit" data-zh="图像编辑">Image editing</button>
+    </div>
+    <div id="mb-task-panel" class="mb-task-panel" role="tabpanel" tabindex="0" data-task="create" aria-labelledby="mb-tab-create">
+      <div class="mb-task-copy">
+        <span class="mb-eyebrow" id="mb-task-count" data-zh="1,872 个案例 · 120 种组合">1,872 cases · 120 combinations</span>
+        <h3 id="mb-task-title" data-zh="从多张参考图像创作新图像">Create a new image from multiple references</h3>
+        <p id="mb-task-description" data-zh="模型接收 2–7 张参考图像和文本提示，需要将来自不同参考图的概念融合到一张生成图像中。">Given 2–7 reference images and a text prompt, the model must combine concepts from different references into a single generated image.</p>
+        <ul id="mb-task-points"><li data-zh="120 种概念组合">120 concept combinations</li><li data-zh="2–7 张参考图像">2–7 reference images</li><li data-zh="多概念约束融合">Multi-concept constraint composition</li></ul>
+      </div>
+      <figure class="mb-task-image">
+        <p class="mb-mobile-hint" data-zh="左右滑动查看全部模型输出。">Swipe horizontally to view all model outputs.</p>
+        <div class="mb-task-viewport" tabindex="0" aria-label="Model output comparison"><div class="mb-task-crop"><img id="mb-task-image" src="assets/create_results.png" alt="Creation: reference montage and seven model outputs"></div></div>
+        <figcaption id="mb-task-caption" data-zh="官方定性对比图的创作部分：第一列为参考图，后七列为模型输出。">Creation row of the official qualitative comparison: references followed by seven model outputs.</figcaption>
+        <a class="mb-original" id="mb-task-original" target="_blank" rel="noopener noreferrer" data-zh="查看完整原图（含两类任务）">View full original figure (both tasks) ↗</a>
+      </figure>
+    </div>
+
+  </div>
+</section>
+
+<section id="pipeline" class="screen mb-pipeline" data-label="Data pipeline" data-label-zh="数据构建">
+  <div class="wrap reveal">
+    <div class="kicker" data-zh="数据构建">Data construction</div>
+    <h2 data-zh="从概念池到专家质量审核">A four-stage pipeline from concept pools to expert review</h2>
+    <p class="mb-lead" data-zh="数据构建流程包括概念池整理、概念导向的图像描述、概念感知的提示规划，以及专家质量保证。">The data construction pipeline consists of concept-pool curation, concept-directed captioning, concept-aware prompt planning and expert quality assurance.</p>
+    <figure class="mb-figure mb-pipeline-figure"><img src="assets/data_pipeline.png" alt="MICE-Bench four-stage data construction pipeline"><figcaption data-zh="官方论文中的数据构建流程。">Data construction pipeline from the official project.</figcaption></figure>
+    <div class="mb-pipeline-steps">
+      <article><b>01</b><h3 data-zh="概念池整理">Concept-pool curation</h3></article>
+      <article><b>02</b><h3 data-zh="概念导向描述">Concept-directed captioning</h3></article>
+      <article><b>03</b><h3 data-zh="概念感知提示规划">Concept-aware prompt planning</h3></article>
+      <article><b>04</b><h3 data-zh="专家质量保证">Expert quality assurance</h3></article>
+    </div>
+  </div>
+</section>
+
+<section id="dataset" class="screen mb-dataset" data-label="Dataset" data-label-zh="数据集统计">
+  <div class="wrap reveal">
+    <div class="kicker" data-zh="数据集统计">Dataset statistics</div>
+    <h2 data-zh="从概念组合到编辑子任务">Coverage across concepts and editing operations</h2>
+    <div class="mb-dataset-layout">
+      <div class="mb-dataset-copy">
+        <h3 data-zh="创作任务难度分层">Creation difficulty</h3>
+        <div class="mb-difficulty">
+          <div><span><b data-zh="简单">Easy</b> · K = 2–3</span><strong>823</strong><i style="--mb-share:43.96%;--mb-bar:#85ba8d"></i></div>
+          <div><span><b data-zh="中等">Medium</b> · K = 4–5</span><strong>926</strong><i style="--mb-share:49.47%;--mb-bar:#9fceba"></i></div>
+          <div><span><b data-zh="困难">Hard</b> · K = 6–7</span><strong>123</strong><i style="--mb-share:6.57%;--mb-bar:#d7ebc8"></i></div>
+        </div>
+        <p data-zh="K 表示概念约束密度。三档合计 1,872 个创作案例；原图上半部分的柱状值表示各概念在不同难度级别的覆盖情况，不能简单相加作为案例总数。">K denotes constraint density. The three tiers total 1,872 creation cases; the upper chart counts concept occurrences by difficulty, not mutually exclusive case totals.</p>
+        <h3 data-zh="编辑任务覆盖">Editing coverage</h3>
+        <p data-zh="1,247 个案例涵盖添加、移除、替换、移动、背景修改、条件控制、风格及混合编辑等操作。右图展示各子任务的分布比例。">1,247 cases span add, remove, replace, move, background, conditioned, style and hybrid edits. The lower chart shows the distribution of editing subtasks.</p>
+      </div>
+      <figure class="mb-figure mb-readable"><img src="assets/data.png" alt="Official creation concept distribution and editing subtask distribution"><figcaption data-zh="官方综合数据分布图：上为创作任务，下为编辑任务。">Official distribution figure: creation above, editing below.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="evaluation" class="screen mb-evaluation" data-label="Evaluation" data-label-zh="评测协议">
+  <div class="wrap reveal">
+    <div class="kicker" data-zh="评测协议">Evaluation protocol</div>
+    <h2 data-zh="从指令遵循到视觉质量">From instruction following to visual quality</h2>
+    <p class="mb-lead" data-zh="论文使用八类评测维度，根据创作与编辑任务采用对应组合，分别衡量内容遵循、概念保留、真实性与视觉质量。">The benchmark uses eight evaluation dimensions, with task-specific combinations that assess alignment, concept preservation, realism and visual quality.</p>
+    <div class="mb-eval-grid">
+      <article><span>PF / IF</span><h3 data-zh="提示与指令遵循">Prompt / instruction following</h3><p data-zh="检查生成结果是否符合输入提示或编辑指令。">Checks whether outputs follow the input prompt or editing instruction.</p></article>
+      <article><span>CC</span><h3 data-zh="概念一致性">Concept consistency</h3><p data-zh="检查多参考输入中的目标概念是否得到保留。">Checks whether intended concepts from multiple references are preserved.</p></article>
+      <article><span>PR</span><h3 data-zh="物理真实性">Physical realism</h3><p data-zh="评估结果在物理层面的合理性。">Evaluates physical plausibility in the generated result.</p></article>
+      <article><span>IA / IQ / IS</span><h3 data-zh="美学、质量与结构">Aesthetics, quality and structure</h3><p data-zh="衡量输出的视觉美学、图像质量和结构。">Assesses visual aesthetics, image quality and structure.</p></article>
+      <article><span>NERC</span><h3 data-zh="未编辑区域一致性">Non-edited-region consistency</h3><p data-zh="编辑任务检查非编辑区域是否保持一致。">Editing evaluation checks consistency in regions that should remain unchanged.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="results" class="screen mb-results" data-label="Results" data-label-zh="实验结果">
+  <div class="wrap reveal">
+    <div class="kicker" data-zh="实验结果">Experimental results</div>
+    <h2 data-zh="约束越复杂，模型表现如何变化？">How do models respond to increasingly complex constraints?</h2>
+    <div class="mb-result-block">
+      <h3 data-zh="多概念约束下的性能趋势">Performance as constraint density increases</h3>
+      <p data-zh="随 K 从 2 增至 7，整体平均的提示遵循、概念一致性和物理真实性均呈下降趋势；个别模型曲线存在波动。">As K increases from 2 to 7, the overall average declines across prompt following, concept consistency and physical realism, although individual models fluctuate.</p>
+      <figure class="mb-figure mb-readable"><img src="assets/performance_3metrics.png" alt="Prompt following, concept consistency and physical realism versus constraint density K"><figcaption data-zh="三项指标随约束密度 K 的变化；黑色虚线表示整体平均。">Performance across three metrics as K increases; the black dashed line is the overall average.</figcaption></figure>
+    </div>
+    <div class="mb-result-block">
+      <h3 data-zh="模型版本演进">Model improvements across versions</h3>
+      <p data-zh="热力图比较四个模型系列不同版本在七个评价列上的分数；颜色仅在原图给出的分数刻度内解释。">The heatmap compares two versions in each of four model families across seven reported score columns. Interpret colors using the original score scale.</p>
+      <figure class="mb-figure mb-readable mb-heatmap"><img src="assets/model_ev.jpg" alt="Heatmap of seven score columns for four model families, with two versions per family"><figcaption data-zh="模型版本比较：Qwen、NanoBanana、Seedream 与 GPT。">Version comparison for Qwen, NanoBanana, Seedream and GPT model families.</figcaption></figure>
+    </div>
+    <div class="mb-result-block">
+      <h3 data-zh="开源与闭源模型对比">Open versus closed model comparison</h3>
+      <p data-zh="五张雷达图将不同开源模型分别与 Seedream 4.5、GPT-Image 1.5、NanoBanana 2 对照，呈现多维指标及不同编辑操作的表现。">Five radar charts compare individual open models against Seedream 4.5, GPT-Image 1.5 and NanoBanana 2 across metrics and editing operations.</p>
+      <figure class="mb-figure mb-readable"><img src="assets/open_closed.png" alt="Five radar comparisons of open models against three closed model baselines"><figcaption data-zh="官方多维雷达图；虚线为同组闭源对照模型。">Official radar comparisons; dashed curves denote the shared closed-model references.</figcaption></figure>
+    </div>
+    <div class="mb-result-block">
+      <h3 data-zh="更多图像编辑定性案例">Additional qualitative editing examples</h3>
+      <p data-zh="对照原始参考图与不同模型输出，可以观察人物、服饰、背景等指定概念是否正确保留或修改。红框及叉号为原图标注。">Compare the reference inputs and outputs to inspect whether intended people, clothing and backgrounds are preserved or changed. Red boxes and crosses are original annotations.</p>
+      <figure class="mb-figure mb-readable"><img src="assets/edit_results.png" alt="Two additional editing examples with seven model outputs per example"><figcaption data-zh="两组额外编辑案例；第一列为参考输入，后七列为不同模型结果。">Two additional editing examples; reference inputs are followed by seven model outputs.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="resources" class="screen mb-resources" data-label="Resources" data-label-zh="资源与引用">
+  <div class="wrap reveal">
+    <div class="kicker" data-zh="资源与引用">Resources & citation</div>
+    <h2 data-zh="开始使用 MICE-Bench">Get started with MICE-Bench</h2>
+    <p class="mb-lead" data-zh="访问论文与官方代码，了解评测流程与数据使用条款。数据集下载入口暂不可用；数据格式和使用说明请参阅官方代码仓库中的 DATASET.md。">Explore the paper and official code for evaluation protocols and data terms. The dataset download link is currently unavailable; see DATASET.md in the official repository for the dataset schema and usage instructions.</p>
+    <div class="mb-resource-links">
+      <a href="https://github.com/huayu-zheng/MICE-Bench/blob/main/docs/paper.pdf" target="_blank" rel="noopener noreferrer"><span>01</span><strong data-zh="论文 PDF">Paper PDF</strong><em>↗</em></a>
+      <a href="https://github.com/huayu-zheng/MICE-Bench" target="_blank" rel="noopener noreferrer"><span>02</span><strong data-zh="官方代码">Official code</strong><em>↗</em></a>
+      <a href="https://proceedings.mlr.press/v306/luo26ak.html" target="_blank" rel="noopener noreferrer"><span>03</span><strong data-zh="正式论文发表页面">Publication page</strong><em>↗</em></a>
+    </div>
+    <div class="mb-citation">
+      <div class="mb-citation-head"><h3 data-zh="引用本文">Citation</h3><button type="button" id="mb-copy-citation" class="mb-copy" data-zh="复制 BibTeX">Copy BibTeX</button></div>
+      <pre id="mb-bibtex">@inproceedings{pmlr-v306-luo26ak,
+  title     = {{MICE}-Bench: A Challenging and Comprehensive Benchmark for Multi-Reference Image Creation and Editing},
+  author    = {Luo, Siqi and Zheng, Huayu and Shen, Jianghan and Xin, Yi and Xu, Luxin and Liu, Jiyao and Zhang, Xinyu and Zhou, Hang and Xie, Pengyu and Li, Xiaohui and Cao, Shuo and Pu, Yuandong and He, Junjun and Fu, Bin and Liu, Yihao and Qiao, Yu and Zhai, Guangtao and Cao, Yuewen and Liu, Xiaohong},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning},
+  pages     = {83169--83197},
+  year      = {2026},
+  editor    = {Zhang, Tong and Dudik, Miroslav and Jaggi, Martin and Agarwal, Alekh and Li, Sharon and Schuurmans, Dale and Zhu, Jerry and Berkenkamp, Felix and Dong, Hanze and Bietti, Alberto},
+  volume    = {306},
+  series    = {Proceedings of Machine Learning Research},
+  month     = {06--11 Jul},
+  publisher = {PMLR},
+  pdf       = {https://raw.githubusercontent.com/mlresearch/v306/main/assets/luo26ak/luo26ak.pdf},
+  url       = {https://proceedings.mlr.press/v306/luo26ak.html}
+}</pre>
+      <p id="mb-copy-status" class="mb-copy-status" aria-live="polite" data-zh="BibTeX 可复制用于论文引用。">Copy this BibTeX entry to cite the work.</p>
+    </div>
+    <p class="mb-footnote" data-zh="数据集图像遵循各自原始许可协议。重新分发前请查阅每个样本的来源信息，以及数据集公开后提供的数据集卡片。">Dataset images retain their original licenses. Consult per-item provenance and the dataset card when available before redistribution.</p>
+    <div class="pager" data-paper-nav></div>
+  </div>
+</section>
+</body>
+</html>
