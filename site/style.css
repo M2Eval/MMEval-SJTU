@@ -469,3 +469,8 @@ html:lang(zh) .newsTitle h1{font-size:clamp(4.7rem,7.8vw,9rem);letter-spacing:-.
  .catalogueHead .viewSwitch,.catalogueHead #total{font-size:.79rem}
  .newsLayout{gap:26px}.storyLinks{gap:3px 16px}
 }
+
+/* QualiaX identity */
+.welcome h1{margin-bottom:14px}
+.welcome h1 em{color:#a9e4f4;text-shadow:0 0 36px #73cbe03b}
+.brandNote{display:inline-block;max-width:100%;margin:0 0 18px;padding:7px 12px;border:1px solid #a8daef40;border-radius:14px;background:linear-gradient(135deg,#8ed3f01a,#8d9eef0a);color:#d3edf7;font-size:clamp(.72rem,.9vw,.82rem);line-height:1.45;letter-spacing:.01em}
