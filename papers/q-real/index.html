@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Q-Real</title>
+<meta name="author" content="Shushi Wang, Zicheng Zhang, Chunyi Li, Wei Wang, Liya Ma, Fengjiao Chen, Xiaoyu Li, Xuezhi Cao, Guangtao Zhai, Xiaohong Liu">
+<meta name="year" content="2026">
+<meta name="topic" content="Image quality">
+<meta name="topic-zh" content="图像质量评测">
+<meta name="subtitle" content="Naturalness and distortion in AI images">
+<meta name="subtitle-zh" content="生成图像的自然度与失真评测">
+<meta name="citation_title" content="Q-REAL: Towards Naturalness and Distortion Evaluation for AI-Generated Content">
+<meta name="theme" content="image">
+<meta name="cover" content="scene.jpg">
+<meta name="teaser" content="teaser.mp4">
+</head>
+<body>
+<section id="overview" class="screen qrHero" data-label="Overview" data-label-zh="概览"><div class="wrap qrGrid reveal"><div class="qrIntro"><div class="kicker">ECCV 2026<i></i>Shushi Wang et al.</div><h1>Q-Real</h1>
+<h2  data-zh="生成图像的自然度与失真评测">Naturalness and distortion in AI-generated images</h2>
+<p data-zh="生成图像看起来不自然，问题出在哪？Q-Real 评测模型能否找出具体缺陷并解释原因。">What makes a generated image look unnatural? Q-Real tests whether models can pinpoint the flaws and explain them.</p><div class="actions"><button class="primary" data-go="dataset" data-zh="了解研究 ↓">Explore ↓</button>
+<a class="link" href="https://arxiv.org/pdf/2511.16908v2" target="_blank" rel="noopener" data-zh="论文 ↗">Paper ↗</a><a class="link" href="https://huggingface.co/datasets/AGI-Eval/Q-Real" target="_blank" rel="noopener" data-zh="数据集 ↗">Dataset ↗</a></div></div>
+<div class="qrMainPhoto"><img src="scene.jpg" alt="AI-generated beach scene from Figure 1"><div class="qrLocator"><i></i><div><span data-zh="失真">Distortion</span><b data-zh="手指粘连">Fused fingers</b></div></div></div></div><div class="wrap base"><div class="stats"><div><b>10,000</b><span  data-zh="生成图像">Generated images</span>
+</div><div><b>32,815</b><span  data-zh="标注主体">Annotated entities</span>
+</div><div><b>1,000</b><span  data-zh="评测图像">Benchmark images</span>
+</div></div><button class="scroll" data-jump="1"><i></i><span  data-zh="阅读研究">Read the study</span>
+</button></div></section>
+<section class="screen" id="dataset" data-label="Dataset" data-label-zh="数据构建">
+<div class="wrap reveal qrGrid"><div><div class="kicker">01<i></i>Q-Real　/　Figs. 2–4</div>
+<h2 data-zh="一万张生成图，逐个主体复核">10,000 images, checked entity by entity</h2><div class="qrMix"><i></i></div><div class="qrMixLabels"><div><b>7,000</b>Q-Eval-100K</div><div><b>3,000</b><span data-zh="新生成图像">New generations</span></div></div><div class="qrLine"><span data-zh="自动预标注">Automatic proposals</span> → <span data-zh="人工复核">Human review</span> → <span data-zh="多数表决">Majority vote</span></div><details class="qrExtra"><summary data-zh="标注流程">Annotation process</summary><div><p data-zh="GPT-4o 提取主体，Grounding DINO 定位，Q-Eval-Score 辅助生成初步描述。人工校验标签和位置后，三名标注者独立复核主体、修正解释，并对判断题投票。">GPT-4o proposes entity names. Grounding DINO locates them. Q-Eval-Score guides the initial descriptions. After labels and boxes are checked, three reviewers assess each entity, correct explanations and vote on the answers.</p><p class="qrNote" data-zh="共 3,049 条提示词。其中 400 张人像图另有身体部位和交互细节标注。">3,049 prompts. For 400 images, annotators also label body parts and interactions.</p></div></details>
+</div><div><div class="qrMosaic"><img loading="lazy" src="shells.jpg" alt=""><img loading="lazy" src="portrait.jpg" alt=""><img loading="lazy" src="face.jpg" alt=""><img loading="lazy" src="scene.jpg" alt=""><img loading="lazy" src="truck.jpg" alt=""><img loading="lazy" src="sunlight.jpg" alt=""></div><div class="qrMosaicCaption"><span data-zh="论文图 1 和图 4 中的部分样本">Samples from Figures 1 and 4</span><b>32,815 <span data-zh="个主体">entities</span></b></div></div></div></section>
+<section class="screen" id="example" data-label="Benchmark tasks" data-label-zh="评测任务">
+<div class="wrap reveal qrGrid"><div><div class="kicker">02<i></i>Q-Real Bench　/　Fig. 1</div>
+<h2 data-zh="两种任务，分别测什么？">Two tests of visual judgment</h2><div class="qrTask"><b>ObjectQA</b><span data-zh="指定一个主体，判断它是否有问题。">Given an entity, judge its quality.</span></div><div class="qrTask"><b>ImageQA</b><span data-zh="输入整图，自行定位并解释缺陷。">Find and explain defects in the full image.</span></div><div class="qrTabs" id="qrCase"><button aria-pressed="true" data-zh="失真">Distortion</button><button aria-pressed="false" data-zh="自然度">Naturalness</button></div>
+<div id="qrResponses" aria-live="polite"></div></div><figure class="qrPhoto"><img src="scene.jpg" alt="Generated beach scene used in the distortion comparison"><img src="portrait.jpg" alt="Generated portrait used in the naturalness comparison" hidden><figcaption id="qrCaption"></figcaption></figure></div></section>
+<section class="screen" id="method" data-label="Three-stage method" data-label-zh="三阶段方法">
+<div class="wrap reveal"><div class="kicker">03<i></i>Method　/　Fig. 6　·　LoRA</div>
+<h2 data-zh="从局部缺陷到整图评分">From local defects to an image score</h2><div class="qrPipeline">
+<article><div class="qrRail"><b>01</b><span data-zh="逐个判断主体">Judge each entity</span></div><div class="qrDiagram qrJudge"><div class="qrSample"><img src="scene.jpg" alt="Child in the beach scene"></div><div><div><span data-zh="自然度">Naturalness</span><div class="qrBow"><i></i><i></i><b>× 2</b></div></div><div><span data-zh="失真">Distortion</span><div class="qrBow"><i></i><i></i><i></i><i></i><b>× 4</b></div></div></div></div><p data-zh="每个主体六道判断题，分别学习外观是否自然、结构是否失真。">Six binary questions test naturalness and distortion.</p></article>
+<article><div class="qrRail"><b>02</b><span data-zh="定位并解释">Locate and explain</span></div><div class="qrDiagram qrLocate"><div><img src="scene.jpg" alt="Illustrative region for the child in the generated beach scene"><i></i></div><div><span data-zh="儿童">Child</span><em>↓</em><span data-zh="手部">Hand</span><em>↓</em><span data-zh="手指粘连">Fused fingers</span></div></div><p data-zh="输入整图，模型输出问题主体、坐标和原因，生成缺陷报告。">The model locates problematic entities in the image and explains each defect.</p></article>
+<article><div class="qrRail"><b>03</b><span data-zh="预测质量">Predict quality</span></div><div class="qrDiagram qrPredict"><div class="qrInputs"><img src="scene.jpg" alt="">＋<b><span data-zh="预测报告">Predicted report</span></b></div><div class="qrFork">↓</div><div class="qrMiniBars"><i style="--h:12.5%"></i><i style="--h:25%"></i><i style="--h:62.5%"></i><i style="--h:100%"></i><i style="--h:50%"></i></div></div><p data-zh="可选评分阶段把预测报告写入提示词。训练和推理时，报告都由第二阶段生成。">The optional scorer uses stage 2 reports both in training and at inference.</p></article></div>
+<div class="qrBelow"><details class="qrExtra"><summary data-zh="训练细节">Training details</summary><div><p data-zh="Q-Real-Score 通过三个阶段对 Qwen3-VL-8B 做 LoRA 微调。第二阶段由标注的问题区域监督。第三阶段使用模型自己生成的报告，让评分器在训练中接触真实预测误差。">Q-Real-Score fine-tunes Qwen3-VL-8B with LoRA in three stages. Stage 2 learns from annotated problem regions. Stage 3 uses the model’s own reports, so the scorer encounters prediction errors during training.</p><p class="qrNote" data-zh="表 5 · 与只训练第二阶段相比，先做第一阶段训练让四个模型的失真检测率再提高 0.1 至 3.0 个百分点。">Table 5 · Adding stage 1 before stage 2 raises distortion detection by 0.1–3.0 percentage points across the four models.</p></div></details>
+<button class="link" data-go="scoring" data-zh="分数是怎样算出的 ↓">Score calculation ↓</button></div></div></section>
+<section class="screen" id="scoring" data-label="Score calculation" data-label-zh="分数计算">
+<div class="wrap reveal qrGrid"><div><div class="kicker">04<i></i>Q-Real-Score　/　Eq. 3</div>
+<h2 data-zh="五档概率，一个分数">Five ratings, one score</h2><p data-zh="模型给出五档概率，分别乘以权重再相加，得到连续分数。">The scorer multiplies each rating’s probability by its weight, then sums the results.</p><div class="qrEquation"><b>Σ pᵢ × wᵢ</b> = <output id="qrTotal">0.65</output></div><p class="qrNote" data-zh="此处用示意概率演算，与示例图像无关。">Illustrative probabilities, independent of the example images.</p><details class="qrExtra"><summary data-zh="评分器如何训练">How the scorer learns</summary><div><p data-zh="人类平均意见分从 1 到 5，划分为五档。模型通过 softmax 得到各等级概率，训练时等权组合词元交叉熵与连续分数的均方误差。">Human mean opinion scores from 1 to 5 are grouped into five ratings. A softmax converts rating logits to probabilities. Training combines token cross-entropy and score mean squared error with equal weights.</p></div></details>
+</div><div class="qrWeights"><div class="qrTabs" id="qrWeights"><button aria-pressed="true" data-zh="预测概率">Probabilities</button><button aria-pressed="false" data-zh="加权贡献">Weighted values</button></div>
+<div class="qrColumns"></div><div class="qrWork" aria-live="polite"></div></div></div></section>
+<section class="screen" id="results" data-label="Detection" data-label-zh="缺陷检测">
+<div class="wrap reveal qrGrid"><div><div class="kicker">05<i></i>ImageQA　/　Table 2</div>
+<h2 data-zh="微调后，缺陷检测率提高">Fine-tuning improves detection</h2><div class="qrFocus" aria-live="polite"><b id="qrGain"></b><span data-zh="个百分点">percentage points in detection rate</span></div><p id="qrFinding"></p><details class="qrExtra"><summary data-zh="怎样算检测成功？">What counts as a detection?</summary><div><p data-zh="预测框的 IoU 与 GPT-4o 对解释的一致性评分均须大于 0.5。检测率以所有预测主体为分母。">A prediction counts when both box IoU and GPT-4o’s explanation score exceed 0.5. Detection rate uses all predicted entities as the denominator.</p><p class="qrNote" data-zh="ObjectQA · 表 1。Qwen3 判断结构异常的 F1 从 0.195 提升到 0.663。">ObjectQA · Table 1. Qwen3’s F1 on abnormal structure rises from 0.195 to 0.663.</p></div></details>
+</div><div class="qrChart"><select id="qrModel" aria-label="Model"><option>Qwen3-VL-8B-Instruct</option><option>InternVL3-8B</option><option>Qwen2.5-VL-7B-Instruct</option><option>InternVL2.5-8B</option></select><div class="qrTabs" id="qrMetric"><button aria-pressed="true" data-zh="失真">Distortion</button><button aria-pressed="false" data-zh="自然度">Naturalness</button></div>
+<div class="qrLegend"><span data-zh="微调前">Base</span><span data-zh="Q-Real 微调后">Fine-tuned on Q-Real</span></div>
+      <div id="qrBars"></div>
+      </div></div></section>
+<section class="screen" id="score" data-label="Scoring results" data-label-zh="质量评分">
+<div class="wrap reveal qrGrid"><div><div class="kicker">06<i></i>Q-Real-Score　/　Tables 3 &amp; 6</div>
+<h2 id="qrScoreTitle"></h2><p id="qrTakeaway"></p><details class="qrExtra"><summary data-zh="查看完整结果表">Full results table</summary><div><div id="qrScores"></div><p class="qrNote" data-zh="SRCC 衡量排序一致性，PLCC 衡量线性相关性。ImageReward 报告准确率。">SRCC measures rank agreement. PLCC measures linear correlation. ImageReward reports accuracy.</p></div></details>
+</div><div><div class="qrTabs" id="qrScoreTabs"><button aria-pressed="true" data-zh="模型对比">Model comparison</button><button aria-pressed="false" data-zh="消融实验">Ablation</button></div>
+<div class="qrAxisTitle">AGIQA-3K　/　SRCC ↑</div><div id="qrRank"></div></div></div></section>
+<section class="screen" id="transfer" data-label="Transfer" data-label-zh="跨数据集验证">
+<div class="wrap reveal qrGrid"><div><div class="kicker">07<i></i>RichHF-18K　/　Table 4</div>
+<h2 data-zh="近一半缺陷仍被漏检">Nearly half the defects still go unseen</h2><p data-zh="四个模型在 RichHF-18K 上均有提升，但最高召回率仅 54.2%，来自 InternVL3。该实验只检验失真。">All four models improve on RichHF-18K. InternVL3 has the highest recall, at 54.2%. This test covers distortion only.</p><details class="qrExtra"><summary data-zh="查看四个模型的百分比">Compare all four models (%)</summary><div><p class="qrNote" data-zh="零样本 → 微调后。这里只比较区域匹配。">Zero-shot → fine-tuned. Region matching only.</p><table class="qrTable "><thead><tr><th scope="col"><span  data-zh="模型">Model</span>
+</th><th scope="col"><span  data-zh="精确率">Precision</span>
+</th><th scope="col"><span  data-zh="召回率">Recall</span>
+</th></tr></thead><tbody>
+<tr><th scope="row">Qwen2.5-VL-7B</th><td>12.2 → 53.1</td><td>10.2 → 40.1</td></tr>
+<tr><th scope="row">InternVL2.5-8B</th><td>17.5 → 28.5</td><td>22.1 → 28.0</td></tr>
+<tr><th scope="row">Qwen3-VL-8B</th><td>27.3 → 61.5</td><td>50.5 → 53.7</td></tr>
+<tr><th scope="row">InternVL3-8B</th><td>17.5 → 63.5</td><td>17.2 → 54.2</td></tr>
+</tbody></table></div></details>
+</div><div><div class="qrAxisTitle">InternVL3-8B　/　ImageQA</div><div class="qrRings"><div><div class="qrRing" style="--after:63.5%;--before:17.5%"><b>63.5%</b></div><span data-zh="精确率">Precision</span><small>17.5% → 63.5%</small></div><div><div class="qrRing" style="--after:54.2%;--before:17.2%"><b>54.2%</b></div><span data-zh="召回率">Recall</span><small>17.2% → 54.2%</small></div></div><div class="qrLegend"><span data-zh="零样本">Zero-shot</span><span data-zh="微调后">Fine-tuned</span></div></div></div></section>
+<section class="screen" id="citation" data-label="Paper and data" data-label-zh="论文与数据">
+  <div class="wrap reveal">
+    <div class="kicker">ECCV 2026<i></i><span data-zh="论文与数据">Paper and data</span></div>
+    <h2 class="qrTitle">Q-REAL: Towards Naturalness and Distortion Evaluation for AI-Generated Content</h2>
+    <p class="qrAuthors">Shushi Wang¹, Zicheng Zhang³, Chunyi Li¹, Wei Wang², Liya Ma², Fengjiao Chen², Xiaoyu Li², Xuezhi Cao², Guangtao Zhai¹, Xiaohong Liu¹⁴†</p>
+    <p class="qrNote">¹ Shanghai Jiao Tong University　² Meituan　³ Shanghai AI Lab　⁴ Shanghai Innovation Institute　<span data-zh="† 通讯作者">† Corresponding author</span></p>
+    <div class="actions"><a class="primary" href="https://arxiv.org/pdf/2511.16908v2" target="_blank" rel="noopener" data-zh="论文 PDF ↗">Read PDF ↗</a><a class="link" href="https://huggingface.co/datasets/AGI-Eval/Q-Real" target="_blank" rel="noopener" data-zh="数据集 ↗">Dataset ↗</a><button class="link" id="qrCopy" aria-live="polite" data-zh="复制 BibTeX">Copy BibTeX</button></div>
+    <textarea hidden id="qrBib" readonly rows="7" aria-label="BibTeX">@inproceedings{wang2026qreal,
+  title = {{Q-REAL}: Towards Naturalness and Distortion Evaluation for {AI}-Generated Content},
+  author = {Wang, Shushi and Zhang, Zicheng and Li, Chunyi and Wang, Wei and Ma, Liya and Chen, Fengjiao and Li, Xiaoyu and Cao, Xuezhi and Zhai, Guangtao and Liu, Xiaohong},
+  booktitle = {European Conference on Computer Vision (ECCV)},
+  year = {2026},
+  url = {https://arxiv.org/abs/2511.16908v2}
+}</textarea>
+    <p class="qrNote"><a class="link" href="https://arxiv.org/html/2511.16908v2" target="_blank" rel="noopener">Wang et al. (2026), Figs. 1–4, 6 &amp; Tables 1–6</a> · <span data-zh="示例图、预告片和图表改编遵循">Examples, teaser and charts adapted under</span> <a class="link" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>.</p>
+    <div class="pager" data-paper-nav></div>
+  </div>
+</section>
+</body>
+</html>
