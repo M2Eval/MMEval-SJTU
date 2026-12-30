@@ -1,4 +1,4 @@
-const brand='Eval Atlas';
+const brand='QualiaX';
 const $=s=>document.querySelector(s);
 const icons={
  globe:'<circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M3 12h18"/>',
@@ -64,8 +64,9 @@ function landing(){
  const arrow='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg>';
  const mark='<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="8" cy="8" r="5.1"/><path d="M0 8h16M8 0v16"/></svg>';
  $('main').innerHTML='<section class="screen welcome"><div class="wrap arrival">'+
-  '<div class="welcomeText"><div class="signature">'+mark+mx('多模态评测','Multimodal Evaluation')+'</div>'+
-  '<h1>'+safe(brand.split(' ')[0])+' <em>'+safe(brand.split(' ').slice(1).join(' '))+'</em></h1>'+
+  '<div class="welcomeText"><div class="signature">'+mark+mx('多维 · 多模态质量评测','Quality evaluation · across modalities')+'</div>'+
+  '<h1>'+safe(brand.slice(0,-1))+'<em>'+safe(brand.slice(-1))+'</em></h1>'+
+  '<div class="brandNote">'+mx('Qualia：质量评测 · X：多维与多模态','Qualia: quality evaluation · X: many dimensions and modalities')+'</div>'+
   '<p>'+mx('我们研究人工智能如何理解图像、声音和语言，设计评测实验，找出模型在真实场景中容易犯的错。','We study how AI makes sense of images, sound, and language. Our benchmarks reveal where that understanding breaks down.')+'</p>'+
   '<div class="homeLinks"><a href="#research" class="enter">'+mx('探索研究','Explore research')+arrow+'</a><a class="newsLink" href="#news">'+mx('最新动态','Latest news')+arrow+'</a></div></div>'+
   '<div class="observatory"><canvas id="sculpture" width="1440" height="1280" aria-hidden="true"></canvas></div></div>'+
@@ -205,7 +206,7 @@ function news(){
    (links?'<div class="storyLinks">'+links+'</div>':'')+'</article></li>';
  };
  $('main').innerHTML='<section class="bulletin"><div class="wrap newsLayout">'+
-  '<div class="newsTitle"><div class="signature"><i></i>Eval Atlas</div><h1>'+mx('动态','News')+'</h1>'+
+  '<div class="newsTitle"><div class="signature"><i></i>QualiaX</div><h1>'+mx('动态','News')+'</h1>'+
   '<canvas id="chronograph" width="960" height="640" aria-hidden="true"></canvas></div>'+
   '<ol class="timeline">'+items.map(entry).join('')+'</ol></div></section>';
  const timeline=$('.timeline');
