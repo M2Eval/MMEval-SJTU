@@ -66,12 +66,16 @@ function landing(){
  $('main').innerHTML='<section class="screen welcome"><div class="wrap arrival">'+
   '<div class="welcomeText"><div class="signature">'+mark+mx('多维 · 多模态质量评测','Quality evaluation · across modalities')+'</div>'+
   '<h1>'+safe(brand.slice(0,-1))+'<em>'+safe(brand.slice(-1))+'</em></h1>'+
-  '<div class="brandNote">'+mx('Qualia：质量评测 · X：多维与多模态','Qualia: quality evaluation · X: many dimensions and modalities')+'</div>'+
-  '<p>'+mx('我们研究人工智能如何理解图像、声音和语言，设计评测实验，找出模型在真实场景中容易犯的错。','We study how AI makes sense of images, sound, and language. Our benchmarks reveal where that understanding breaks down.')+'</p>'+
+  '<div class="brandNote"><span><b>QUALIA</b><small>'+mx('质量评测','QUALITY EVALUATION')+'</small></span><i>×</i><span><b>X</b><small>'+mx('多维 · 多模态','MANY DIMENSIONS')+'</small></span></div>'+
+  '<p>'+mx('我们研究视觉内容质量与多模态理解。从图像到视频，我们设计评测，让模型的能力与局限更清晰。','We study visual content quality and multimodal understanding. From images to video, our evaluations reveal where models succeed — and where they fall short.')+'</p>'+
   '<div class="homeLinks"><a href="#research" class="enter">'+mx('探索研究','Explore research')+arrow+'</a><a class="newsLink" href="#news">'+mx('最新动态','Latest news')+arrow+'</a></div></div>'+
   '<div class="observatory"><canvas id="sculpture" width="1440" height="1280" aria-hidden="true"></canvas></div></div>'+
   '<div class="wrap lensBar"><div class="lenses" role="group" aria-label="'+mx('选择评测方向','Evaluation perspectives')+'">'+perspectives.map((item,i)=>'<button class="lens" aria-pressed="'+(lens===i)+'" aria-controls="lensQuestion"><span>'+num(i+1)+'</span>'+t(item[0])+'</button>').join('')+'</div>'+
   '<div id="lensQuestion" aria-live="polite"><span>'+t(perspectives[lens][1])+'</span></div></div></section>';
+  const workPoints=[{id:'q-real',label:'Q-REAL',zh:'评估 AI 生成内容的自然度与失真。',en:'Evaluating naturalness and distortion in AI-generated content.'},{id:'mice-bench',label:'MICE-Bench',zh:'面向多参考图像创作与编辑的综合基准。',en:'A benchmark for image creation and editing with multiple visual references.'}].filter(w=>projects.some(p=>p.id===w.id));
+  const observatory=$('.observatory');
+  observatory.insertAdjacentHTML('beforeend','<div class="workHint">'+mx('探索研究 · 悬停或点击亮点','EXPLORE · HOVER OR TAP A POINT')+'</div>'+workPoints.map(w=>'<div class="workPoint point-'+w.id+'"><button type="button" aria-expanded="false" aria-controls="work-'+w.id+'"><span class="pointDot"></span><span>'+safe(w.label)+'</span></button><a class="workCard" id="work-'+w.id+'" href="'+safe(href(projects.find(p=>p.id===w.id)))+'"><small>'+mx('研究概览','RESEARCH BRIEF')+'</small><strong>'+safe(w.label)+'</strong><span>'+safe(mx(w.zh,w.en))+'</span><b>'+mx('探索工作','Explore work')+' ↗</b></a></div>').join(''));
+  observatory.querySelectorAll('.workPoint button').forEach(b=>b.addEventListener('click',()=>{const point=b.parentElement,open=point.dataset.open!=='true';observatory.querySelectorAll('.workPoint').forEach(p=>{p.dataset.open='false';p.querySelector('button').setAttribute('aria-expanded','false');});point.dataset.open=String(open);b.setAttribute('aria-expanded',String(open));}));
  const canvas=$('#sculpture'),ctx=canvas.getContext('2d');
  const controls=[...document.querySelectorAll('.lens')];
  const scene=$('.welcome');
