@@ -1,16 +1,25 @@
-// A continuous pen stroke and a bundle of light rays form the final X.
+// Two continuous ribbons. A shared clock moves the spectrum through each
+// stroke in opposite directions, including the diffused light around its edge.
 function wordmark(){
- const rays=Array.from({length:17},(_,i)=>{
-  const u=i/16;
-  return '<path d="M'+(-8+14*u)+' '+(106-20*u)+' C'+(37+42*u)+' '+(100-15*u)+' '+(59-13*u)+' '+(5+10*u)+ ' '+(154-34*u)+' '+(-11+22*u)+'"/>';
- }).join('');
+ const stops=['#71e9ff','#66b8ff','#9b91ff','#e8bdff','#ffbede','#baa7ff','#829bff','#7be8ff','#eaffff','#71e9ff'];
+ const colors=stops.map((c,i)=>'<stop offset="'+(i/(stops.length-1))+'" stop-color="'+c+'"/>').join('');
+ const ribbon=(id,d,edge)=>{
+  return '<g fill="url(#'+id+')"><path d="'+d+'"/>'+
+   '<path d="'+edge+'" fill="none" stroke="#ecfaff" stroke-opacity=".48" stroke-width=".72"/></g>';
+ };
  return `<span aria-hidden="true">Qualia</span><svg class="cross" viewBox="0 0 132 100" aria-hidden="true">
- <defs><linearGradient id="spectrum" x2="1" y2="0.16">
- <stop stop-color="#66dfff"/><stop offset=".44" stop-color="#c9edff"/><stop offset=".71" stop-color="#ab94ff"/><stop offset="1" stop-color="#ffbfdb"/>
- </linearGradient></defs>
- <path fill="url(#spectrum)" d="M-4 4 C51 -3 59 100 117 94 C53 119 41 9 -4 4"/>
- <g stroke="url(#spectrum)" fill="none" stroke-width=".84">${rays}</g>
- <path class="flash" pathLength="100" stroke="#fff" fill="none" stroke-width="1.6" d="M-3 96C58 93 52 10 137 0"/>
+ <defs>
+  <linearGradient id="downstream" gradientUnits="userSpaceOnUse" spreadMethod="repeat"
+   x1="0" y1="0" x2="145" y2="105">${colors}</linearGradient>
+  <linearGradient id="upstream" gradientUnits="userSpaceOnUse" spreadMethod="repeat"
+   x1="0" y1="100" x2="162" y2="-14">${colors}</linearGradient>
+  <g id="ribbons">
+   ${ribbon('downstream','M-4 4 C51 -3 59 100 117 94 C53 119 41 9 -4 4Z','M-3 4 C49 1 57 101 116 94')}
+   ${ribbon('upstream','M-4 105 C46 91 56 1 152 -10 C76 12 58 99 -4 105Z','M-3 105 C49 93 55 4 151 -10')}
+  </g>
+ </defs>
+ <use href="#ribbons" class="radiance"/>
+ <use href="#ribbons"/>
  </svg>`;
 }
 
@@ -20,7 +29,8 @@ function observatoryArt(scene,works,initial){
  const ctx=canvas.getContext('2d'),{sin,cos,PI}=Math,tau=2*PI;
  let seed=247;
  const random=()=>((seed=seed*16807%2147483647)/2147483647);
- let dx=0,dy=0,px=0,py=0,orbit=0,previous=0,change=-10,origin=0;
+ const down=scene.querySelector('#downstream'),up=scene.querySelector('#upstream');
+ let dx=0,dy=0,px=0,py=0,previous=0,change=-10,origin=0;
  let target=initial,weights=[0,0,0],start;
  weights[target]=1;
  let near=false;
@@ -28,7 +38,9 @@ function observatoryArt(scene,works,initial){
   const a=document.createElement('a');
   a.className='beacon '+(i?'east':'west');
   a.href=href(p);
-  a.innerHTML='<i></i><span>'+safe(p.name)+' <b>↗</b></span><small>'+safe(t(p.title))+'</small>';
+  a.innerHTML='<i aria-hidden="true"></i>'+
+   '<svg aria-hidden="true" viewBox="0 0 44 22"><path d="M0 0 C17 0 19 22 44 22"/></svg>'+
+   '<span>'+safe(p.name)+'</span><small>'+safe(t(p.title))+'</small>';
   a.onpointerenter=()=>a.classList.add('near');
   a.onpointerleave=()=>a.classList.remove('near');
   a.onclick=()=>{catalogue.source='#research';catalogue.scroll=0};
@@ -45,15 +57,19 @@ function observatoryArt(scene,works,initial){
  };
  scene.onpointerleave=()=>{dx=dy=0;near=false};
  let scale=1,resolution=1;
- const limits=[];
+ const limits=[],locations=[];
+ const cross=scene.querySelector('.cross');
  function resize(){
   scale=Math.min(stage.clientWidth/720,stage.clientHeight/640);
   resolution=Math.min(2,Math.max(1,scale*devicePixelRatio*1.45));
   canvas.width=Math.round(720*resolution);canvas.height=Math.round(640*resolution);
   const center=stage.getBoundingClientRect().left+stage.clientWidth/2;
+  const titleEdge=cross.getBoundingClientRect().right+cross.clientWidth*.16;
+  const split=getComputedStyle(stage).position==='absolute';
   links.forEach((a,i)=>{
-   const edge=i?innerWidth-center:center;
-   limits[i]=Math.max(0,edge-a.offsetWidth-Math.max(12,innerWidth*.035));
+   const edge=i?innerWidth-center:center-(split?titleEdge:0);
+   limits[i]=Math.max(0,edge-a.offsetWidth-Math.max(10,innerWidth*.023));
+   locations[i]=null;
   });
   draw(previous);
  }
@@ -94,9 +110,13 @@ function observatoryArt(scene,works,initial){
   const still=art.paused;
   const holding=near||links.some(a=>a.classList.contains('near')||a===document.activeElement);
   if(!still&&!holding){
-   orbit+=dt;
+
    px+=(dx-px)*.07;py+=(dy-py)*.07;
   }
+  // Translating by exactly one gradient period keeps the loop seamless.
+  const forward=(time/5.6)%1,backward=(time/6.8+.34)%1;
+  down.setAttribute('gradientTransform','translate('+145*forward+' '+105*forward+')');
+  up.setAttribute('gradientTransform','translate('+-162*backward+' '+114*backward+')');
   const progress=Math.min(1,(time-change)/1.15);
   const mix=progress*progress*(3-2*progress);
   if(start)weights=start.map((w,i)=>w*(1-mix)+(target===i?mix:0));
@@ -129,6 +149,12 @@ function observatoryArt(scene,works,initial){
   ctx.strokeStyle=spectrum;
   const count=scale<.68?78:116;
   const expand=1-.26*Math.exp(-(time-origin)*4);
+  // Pick a patch of the projected upper/lower rim for each paper.
+  // A soft maximum blends neighbouring filaments as they pass each other.
+  const anchors=links.map((_,i)=>({
+   axis:Math.min(limits[i]/Math.max(.01,scale),126+32*sin(.38*time+2.1*i)),
+   x:0,y:0,total:0
+  }));
   for(let i=0;i<count;i++){
    const v=tau*i/count,cv=cos(v),sv=sin(v),k=cos(3*v+t),twist=sin(2*v-t);
    const strand=1+.15*k+.1*twist+.25*pulse;
@@ -145,6 +171,14 @@ function observatoryArt(scene,works,initial){
     const depth=(1+(y*sp+z*cp)*.00068)*expand;
     const Xs=(x*ct-Y*st)*depth,Ys=(x*st+Y*ct)*depth;
     ctx.lineTo(Xs,Ys);
+    if(!(i%3||j%2)){
+     const side=Ys>0?1:0,anchor=anchors[side];
+     if(anchor){
+      const along=side?Xs:-Xs,dist=along-anchor.axis;
+      const weight=Math.exp(Math.abs(Ys)/15-dist*dist/970);
+      anchor.x+=weight*along;anchor.y+=weight*Math.abs(Ys);anchor.total+=weight;
+     }
+    }
     if(i%4===0&&j%4===0){
      ctx.fillStyle='#c4eaff';ctx.globalAlpha=.26+sparkle*.51;
      ctx.fillRect(Xs,Ys,1.35,1.35);
@@ -176,10 +210,18 @@ function observatoryArt(scene,works,initial){
   }
   ctx.globalCompositeOperation='source-over';
   links.forEach((a,i)=>{
-   const angle=.77+.28*sin(.39*orbit+i*1.8)+px*.07;
+   const spot=anchors[i];
+   if(!spot.total)return;
    const sign=i?1:-1;
-   const x=sign*Math.min(limits[i],scale*(187*cos(angle)+10*py)),y=sign*scale*197*sin(angle);
-   a.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)';
+   const x=sign*Math.min(limits[i],scale*spot.x/spot.total);
+   const y=sign*Math.min(226,spot.y/spot.total)*scale;
+   // Hold still while the link is being acquired by pointer or keyboard.
+   const pos=locations[i]??={x,y};
+   if(!holding||still){
+    const ease=still?1:1-Math.exp(-dt*6);
+    pos.x+=(x-pos.x)*ease;pos.y+=(y-pos.y)*ease;
+   }
+   a.style.transform='translate('+pos.x.toFixed(1)+'px,'+pos.y.toFixed(1)+'px)';
   });
  }
  const observer=new ResizeObserver(resize);
