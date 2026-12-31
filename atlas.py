@@ -165,6 +165,8 @@ def paper(key, revision=None):
     css = re.sub(r"""url\(\s*['"]?([^'")]+?)['"]?\s*\)""",
                  lambda m: 'url("' + resource(m[1]) + '")', css)
     row = dict(id=key, name=name, title=pair("subtitle", name), year=year,
+               venue=meta.get("venue", "").strip(),
+               affiliations=pair("affiliations", ""), shortAffiliations=pair("affiliations-short", ""),
                topic=pair("topic", "Research"), kind=meta.get("theme", ""),
                author=meta.get("author", ""), paperTitle=meta.get("citation_title", name),
                html=body, css=css, script=obtain("page.js", True).decode("utf-8"))

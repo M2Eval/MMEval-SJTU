@@ -2,7 +2,7 @@
 function wordmark(){
  const rays=Array.from({length:17},(_,i)=>{
   const u=i/16;
-  return '<path d="M'+(-12+18*u)+' '+(106-20*u)+' C'+(37+42*u)+' '+(100-15*u)+' '+(59-13*u)+' '+(5+10*u)+ ' '+(154-34*u)+' '+(-11+22*u)+'"/>';
+  return '<path d="M'+(-8+14*u)+' '+(106-20*u)+' C'+(37+42*u)+' '+(100-15*u)+' '+(59-13*u)+' '+(5+10*u)+ ' '+(154-34*u)+' '+(-11+22*u)+'"/>';
  }).join('');
  return `<span aria-hidden="true">Qualia</span><svg class="cross" viewBox="0 0 132 100" aria-hidden="true">
  <defs><linearGradient id="spectrum" x2="1" y2="0.16">

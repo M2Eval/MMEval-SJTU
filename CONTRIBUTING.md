@@ -27,7 +27,8 @@ mkdir -p papers/motion-bench
 - **样式**可以写在同目录的 `style.css`。文件随页面载入，切走时移除。用 `main[data-paper="motion-bench"]` 或项目专属类限定范围，避免修改主导航或其他项目。
 - **交互**可以写在同目录的 `page.js`。两个文件均由主站自动加载，无需写引用标签。将脚本和样式放在这两个文件中，避免内联脚本。使用浏览器原生 API，无需 npm。若用其他框架，请先在本地打包成可直接执行的脚本。
 - **媒体**放在本目录或子目录，用相对路径，例如 `assets/plot.webp`。构建器会收集 HTML 的 `src`、`poster`、`href` 及 CSS 的 `url()`。文件名请用英文字母、数字、短横线、点和下划线，以字母或数字开头。外链请用 HTTPS。只在 JS 中引用的本地资源需在 head 里用 `<meta name="asset" content="assets/data.json">` 声明，在代码里通过 `api.asset("assets/data.json")` 获取地址。用 fetch 读取数据时请用下方本地服务器预览。
-- **目录预览**在 head 中按需写入标准的 meta 标签，例如 `<meta name="teaser" content="teaser.mp4">`。可选名称包括 `author`、`citation_title`、`year`、`topic`、`topic-zh`、`subtitle`、`subtitle-zh`、`cover` 和 `teaser`。封面和视频只在访客悬停或用键盘聚焦该项时预览。目录不强制提供视频。
+- **目录预览**在 head 中按需写入标准的 meta 标签，例如 `<meta name="teaser" content="teaser.mp4">`。可选名称包括 `author`、`citation_title`、`year`、`topic`、`topic-zh`、`subtitle`、`subtitle-zh`、`cover` 和 `teaser`。目录常驻展示封面或预告片。视频可选。
+- **会议和机构**也写在论文自己的 HTML head 里。用 `venue` 填会议简称，年份单独写入 `year`。按论文署名顺序填写 `affiliations`，可加 `affiliations-short` 用于 Research 简写，两个字段都支持 `-zh`。完整名称显示在 Paper list 中。未录用的论文请省略会议字段。可参考 [Q-Real](papers/q-real/index.html)。
 
 ### 视觉与交互约定
 
