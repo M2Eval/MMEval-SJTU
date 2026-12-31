@@ -22,7 +22,13 @@ function updatePause(){
  const b=$('#pause');b.title=b.ariaLabel=art.paused?t(['播放动效','Play animation']):t(['暂停动效','Pause animation']);
  b.innerHTML=art.paused?icon('play'):'<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M9 6v12M15 6v12"/></svg>';
 }
-function menu(open){$('#nav').classList.toggle('show',open);$('#menu').innerHTML=icon(open?'close':'menu');$('#menu').ariaLabel=t(['导航菜单','Navigation']);$('#menu').setAttribute('aria-expanded',open)}
+function menu(open){
+ const button=$('#menu');
+ $('#nav').classList.toggle('show',open);
+ button.innerHTML=icon(open?'close':'menu');
+ button.setAttribute('aria-label',open?t(['关闭导航','Close navigation']):t(['展开导航','Open navigation']));
+ button.setAttribute('aria-expanded',String(open));
+}
 let sections=[],current=0,observer=null,autoPlay=true,loopFrame,clock=0,lastTick=0;
 const mx=(a,b)=>lang?b:a;
 const num=x=>String(x).padStart(2,'0');
@@ -49,7 +55,7 @@ function normalize(p){
 }
 const poster=p=>p.cover||'';
 const film=p=>p.video||'';
-let drawIndex=null,clearTeaser=null;
+let drawIndex=null;
 const isNews=()=>location.hash==='#news';
 const isPapers=()=>location.hash==='#papers';
 // The homepage describes the group. Projects and their filters live in the directory.
@@ -65,33 +71,25 @@ function landing(){
  const mark='<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="8" cy="8" r="5.1"/><path d="M0 8h16M8 0v16"/></svg>';
  $('main').innerHTML='<section class="screen welcome"><div class="wrap arrival">'+
   '<div class="welcomeText"><div class="signature">'+mark+mx('多维 · 多模态质量评测','Quality evaluation · across modalities')+'</div>'+
-  '<h1>'+safe(brand.slice(0,-1))+'<em>'+safe(brand.slice(-1))+'</em></h1>'+
-  '<div class="brandNote"><span><b>QUALIA</b><small>'+mx('质量评测','QUALITY EVALUATION')+'</small></span><i>×</i><span><b>X</b><small>'+mx('多维 · 多模态','MANY DIMENSIONS')+'</small></span></div>'+
-  '<p>'+mx('我们研究视觉内容质量与多模态理解。从图像到视频，我们设计评测，让模型的能力与局限更清晰。','We study visual content quality and multimodal understanding. From images to video, our evaluations reveal where models succeed — and where they fall short.')+'</p>'+
+  '<h1 aria-label="'+safe(brand)+'">'+wordmark()+'</h1>'+
+  '<p>'+mx('我们研究视觉质量与多模态理解，探索模型如何感知、生成和推理。','We study visual quality and multimodal understanding through the way models perceive, generate, and reason.')+'</p>'+
   '<div class="homeLinks"><a href="#research" class="enter">'+mx('探索研究','Explore research')+arrow+'</a><a class="newsLink" href="#news">'+mx('最新动态','Latest news')+arrow+'</a></div></div>'+
   '<div class="observatory"><canvas id="sculpture" width="1440" height="1280" aria-hidden="true"></canvas></div></div>'+
   '<div class="wrap lensBar"><div class="lenses" role="group" aria-label="'+mx('选择评测方向','Evaluation perspectives')+'">'+perspectives.map((item,i)=>'<button class="lens" aria-pressed="'+(lens===i)+'" aria-controls="lensQuestion"><span>'+num(i+1)+'</span>'+t(item[0])+'</button>').join('')+'</div>'+
   '<div id="lensQuestion" aria-live="polite"><span>'+t(perspectives[lens][1])+'</span></div></div></section>';
-  const workPoints=[{id:'q-real',label:'Q-REAL',zh:'评估 AI 生成内容的自然度与失真。',en:'Evaluating naturalness and distortion in AI-generated content.'},{id:'mice-bench',label:'MICE-Bench',zh:'面向多参考图像创作与编辑的综合基准。',en:'A benchmark for image creation and editing with multiple visual references.'}].filter(w=>projects.some(p=>p.id===w.id));
-  const observatory=$('.observatory');
-  observatory.insertAdjacentHTML('beforeend','<div class="workHint">'+mx('探索研究 · 悬停或点击亮点','EXPLORE · HOVER OR TAP A POINT')+'</div>'+workPoints.map(w=>'<div class="workPoint point-'+w.id+'"><button type="button" aria-expanded="false" aria-controls="work-'+w.id+'"><span class="pointDot"></span><span>'+safe(w.label)+'</span></button><a class="workCard" id="work-'+w.id+'" href="'+safe(href(projects.find(p=>p.id===w.id)))+'"><small>'+mx('研究概览','RESEARCH BRIEF')+'</small><strong>'+safe(w.label)+'</strong><span>'+safe(mx(w.zh,w.en))+'</span><b>'+mx('探索工作','Explore work')+' ↗</b></a></div>').join(''));
-  observatory.querySelectorAll('.workPoint button').forEach(b=>b.addEventListener('click',()=>{const point=b.parentElement,open=point.dataset.open!=='true';observatory.querySelectorAll('.workPoint').forEach(p=>{p.dataset.open='false';p.querySelector('button').setAttribute('aria-expanded','false');});point.dataset.open=String(open);b.setAttribute('aria-expanded',String(open));}));
- const canvas=$('#sculpture'),ctx=canvas.getContext('2d');
- const controls=[...document.querySelectorAll('.lens')];
  const scene=$('.welcome');
- let dx=0,dy=0,px=0,py=0,mode=lens;
- scene.onpointermove=e=>{
-  if(e.pointerType==='touch')return;
-  dx=(e.clientX/innerWidth-.5)*2;dy=(e.clientY/innerHeight-.5)*2;
- };
- scene.onpointerleave=()=>{dx=dy=0};
+ const optics=observatoryArt(scene,projects.filter(p=>!p.private).slice(0,2),lens);
+ drawIndex=optics.draw;
+ experiment={destroy:optics.destroy};
+ drawIndex(clock);
+ const controls=[...document.querySelectorAll('.lens')];
  function select(i){
   if(i===lens)return;
-  lens=i;
+  lens=i;optics.switchTo(i,clock);
   controls.forEach((b,k)=>b.setAttribute('aria-pressed',i===k));
   const el=$('#lensQuestion span');
   el.textContent=t(perspectives[i][1]);
-  if(art.paused||motion.matches){mode=lens;drawIndex(clock)}
+  if(art.paused||motion.matches){drawIndex(clock)}
   else el.animate([{opacity:0,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:430,easing:'ease-out'});
  }
  controls.forEach((btn,i)=>{btn.onclick=()=>select(i);btn.onkeydown=e=>{
@@ -99,99 +97,6 @@ function landing(){
   e.preventDefault();const k=(i+(e.key==='ArrowRight'?1:controls.length-1))%controls.length;
   select(k);controls[k].focus()
  }});
- const {cos,sin,PI,pow,abs}=Math,tau=PI*2;
- let seed=281;
- const random=()=>((seed=seed*16807%2147483647)/2147483647);
- const stars=Array.from({length:950},()=>[tau*random(),.97+pow(random(),2)*.57,random(),random()*tau]);
- const knots=Array.from({length:186},(_,k)=>[cos(k*tau/185),sin(k*tau/185),k*tau/185]);
- const palettes=[['#5282ff','#8ea6ff','#9bedfa','#f3fbff','#ffd5ac'],['#7d67fb','#a699ff','#f3aecc','#ffe1ca','#ff9c73'],['#4b8aee','#4edcd4','#95f4dc','#edf9d9','#c9acff']];
- function ring(radius,tilt,squash,phase,alpha,flip){
-  const c=cos(tilt),s=sin(tilt);
-  ctx.lineWidth=.6;ctx.strokeStyle='rgba(182,217,247,'+alpha+')';
-  ctx.beginPath();
-  for(let i=0;i<=210;i++){
-   let a=i*tau/210,x=radius*cos(a),y=radius*squash*sin(a);
-   if((sin(a)>0)===flip&&abs(x)<215)continue;
-   const X=x*c-y*s,Y=x*s+y*c;
-   if(i===0||(i>0&&(sin(a-tau/210)>0)===flip&&abs(radius*cos(a-tau/210))<215))ctx.moveTo(X,Y);else ctx.lineTo(X,Y);
-  }
-  ctx.stroke();
-  let X=radius*cos(phase),Y=radius*squash*sin(phase);
-  if((sin(phase)>0)===flip&&abs(X)<215)return;
-  let rx=X*c-Y*s,ry=X*s+Y*c;
-  const fog=ctx.createRadialGradient(rx,ry,0,rx,ry,13);
-  fog.addColorStop(0,'#a0dcff9a');fog.addColorStop(1,'#71b6ff00');
-  ctx.fillStyle=fog;ctx.fillRect(rx-13,ry-13,26,26);
-  ctx.fillStyle='#e9fcff';ctx.beginPath();ctx.arc(rx,ry,2.1,0,tau);ctx.fill();
- }
- drawIndex=time=>{
-  px+=(dx-px)*.05;py+=(dy-py)*.05;
-  mode+=(lens-mode)*.066;
-  const m=mode,f0=Math.max(1-m,0),f2=Math.max(m-1,0),f1=1-f0-f2;
-  const t=time*.32;
-  const a=-.42+px*.16+.13*sin(t*.52)+f1*.48-f2*.32;
-  const b=.54+py*.18+.13*cos(t*.66)+f1*.51-f2*.12;
-  const ca=cos(a),sa=sin(a),cb=cos(b),sb=sin(b);
-  ctx.setTransform(2,0,0,2,720,640);
-  ctx.clearRect(-360,-320,720,640);
-  ctx.globalCompositeOperation='lighter';
-  const haze=ctx.createRadialGradient(0,0,4,0,0,300);
-  haze.addColorStop(0,'#354e951f');haze.addColorStop(.68,'#4473c215');haze.addColorStop(1,'#304a8600');
-  ctx.fillStyle=haze;ctx.fillRect(-330,-310,660,620);
-  for(const [u,d,v,h] of stars){
-   let angle=u+time*(.018+.016*v),jitter=4*sin(h+t*2);
-   const x=cos(angle)*(212*d+jitter),y=sin(angle)*(215*d+jitter);
-   ctx.globalAlpha=(.28+.19*cos(2*t+h))*(1.57-d)*1.65;
-   ctx.fillStyle=v>.78?'#ffe7c6':'#aaccf3';ctx.fillRect(x,y,.55+v*1.15,.55+v*1.15);
-  }
-  ctx.globalAlpha=1;
-  ring(328,-.47+.12*px,.33+.07*py,t*.84+.2,.32,true);
-  ring(289,.91+.12*py,.64-.08*px,3.65-t*.51,.19,false);
-  // Project a continuous, rippling surface with fine latitudes and light-scattering points.
-  const gradients=palettes.map(colors=>{
-   const gradient=ctx.createLinearGradient(-175,190,148,-199);
-   colors.forEach((color,k)=>gradient.addColorStop([0,.29,.58,.79,1][k],color));
-   return gradient;
-  });
-  const phase=t+.15*px;
-  const theta=knots.map(([u,v,k])=>[u,v,sin(3*k+phase),cos(2*k-phase*.82),sin(4*k+t*.85),cos(k*5+phase)]);
-  for(let i=0;i<144;i++){
-   const v=(i/143-.5)*PI,cv=cos(v),sv=sin(v),curve=sin(4*v-t*.7),twist=1.25*v+.33*t;
-   const cf=cos(twist),sf=sin(twist),offset=sin(v*3+t)*.55;
-   const glow=.5+.5*cos(v*13-phase*1.52);
-   const I=.095+.18*glow*glow+.045*cos(v*7+phase);
-   const dots=i%3===0;
-   ctx.beginPath();
-   const points=[];
-   for(let j=0;j<theta.length;j++){
-    const [u,w,r1,r2,r3,r4]=theta[j];
-    const R=207*cv*(1+(.12*r1+.115*r2*curve)*f0+(.22*r2+.27*curve+.065*r3)*f1+(.24*r3*curve+.18*r4)*f2);
-    const x=R*(cf*u-sf*w),z=R*(sf*u+cf*w);
-    const y=203*sv+cv*(r2*(34+f2*36)*cos(2*v-phase)+r1*32*curve+r3*16+f1*52*r4+16*offset);
-    const Y=y*cb-z*sb,Z=y*sb+z*cb;
-    const depth=1+Z*.00046;
-    const screenX=(x*ca-Y*sa)*depth,screenY=(x*sa+Y*ca)*depth;
-    if(j)ctx.lineTo(screenX,screenY);else ctx.moveTo(screenX,screenY);
-    if(dots&&j%3===0)points.push([screenX,screenY,Z]);
-   }
-   ctx.lineWidth=i%12===0?1.12:.64;
-   for(let k=0;k<3;k++){
-    const weight=k===0?f0:k===1?f1:f2;
-    if(weight<.008)continue;
-    ctx.globalAlpha=weight*I;ctx.strokeStyle=gradients[k];ctx.stroke();
-   }
-   if(dots){
-    ctx.fillStyle='#d8f4ff';
-    for(const [x,y,z] of points){
-     const size=z>0?1.4:.85;
-     ctx.globalAlpha=Math.max(.045,.38+.0014*z)*(.65+.34*glow);
-     ctx.fillRect(x,y,size,size);
-    }
-   }
-  }
-  ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
- };
- drawIndex(clock);
 }
 
 function news(){
@@ -274,63 +179,62 @@ function directory(){
  const yearTitle=yr=>yr||mx('未标年份','Undated');
  const data=projects.filter(r=>!list||r.paperTitle||r.links.length);
  const options=(names,show)=>names.map(x=>'<option value="'+safe(x).replaceAll('"','&quot;')+'">'+safe(show(x))+'</option>').join('');
- $('main').innerHTML='<section class="screen home directory'+(list?' papers':'')+'"><div class="wrap spread"><div class="identity"><div class="copy"><div class="kicker">'+mx('Multimodal Evaluation','Research Gallery')+'</div><h1>'+mx('多模态评测研究','Multimodal<br>Evaluation')+'</h1><p>'+mx('探索模型如何理解、生成与推理。通过研究短片和交互实验，了解各项评测如何设计、测量与验证。','Short films and interactive experiments show how benchmarks test visual understanding, video generation, and reasoning.')+'</p></div><div class="orbital"><canvas id="orb" width="1360" height="1020" aria-hidden="true"></canvas><div class="trailer"></div><div class="trailerlabel"></div></div></div><section id="collection"><div class="catalogueHead"><h2>'+ (list?mx('论文列表','Paper list'):mx('研究目录','Research index'))+'</h2><small id="total" role="status"></small><a class="viewSwitch" href="'+(list?'#research':'#papers')+'">'+(list?mx('项目视图','Projects'):mx('论文列表','Paper list'))+'</a></div><div class="filters"><label class="search"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.7"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="query" autocomplete="off" aria-label="'+mx('搜索研究','Search')+'" placeholder="'+mx('项目、论文、作者','Project, paper, author')+'"></label><select id="area" aria-label="'+mx('按方向筛选','Research area')+'"><option value="">'+mx('全部方向','All topics')+'</option>'+options(areas,k=>topics.get(k))+'</select><select id="year" aria-label="'+mx('按年份筛选','Year')+'"><option value="">'+mx('全部年份','All years')+'</option>'+options(years.map(k=>k||'na'),k=>yearTitle(k==='na'?'':k))+'</select></div><div class="directoryNote"><span>'+mx('悬停预览 · 点击进入专题','Hover to preview · Select to open')+'</span><button id="clear">'+mx('重置筛选','Reset')+'</button></div><div id="entries"></div><button id="more" hidden></button></section></div></section>';
+ const heading=list?mx('论文列表','Paper list'):mx('研究成果','Research');
+ $('main').innerHTML='<section class="screen directory'+(list?' papers':'')+'"><div class="wrap" id="collection">'+
+  '<div class="catalogueHead"><h1>'+heading+'</h1><small id="total" role="status"></small>'+
+  '<a class="viewSwitch" href="'+(list?'#research':'#papers')+'">'+(list?mx('项目视图','Projects'):mx('论文列表','Paper list'))+'</a></div>'+
+  '<div class="filters"><label class="search"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.7"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="query" autocomplete="off" aria-label="'+mx('搜索研究','Search')+'" placeholder="'+mx('项目、论文、作者','Project, paper, author')+'"></label><select id="area" aria-label="'+mx('按方向筛选','Research area')+'"><option value="">'+mx('全部方向','All topics')+'</option>'+options(areas,k=>topics.get(k))+'</select><select id="year" aria-label="'+mx('按年份筛选','Year')+'"><option value="">'+mx('全部年份','All years')+'</option>'+options(years.map(k=>k||'na'),k=>yearTitle(k==='na'?'':k))+'</select><button id="clear" hidden>'+mx('重置','Reset')+'</button></div>'+
+  '<div id="entries"></div><button id="more" hidden></button></div></section>';
  const query=$('#query'),area=$('#area'),year=$('#year');
  query.value=catalogue.term;
  function restore(select,v){[...select.options].forEach(o=>o.selected=o.value===v)}
  restore(area,catalogue.topic);restore(year,catalogue.year);
- const canvas=$('#orb'),g=canvas.getContext('2d'),holder=$('.trailer'),group=$('.orbital');
- let active=null,dx=0,dy=0;
- $('.home').onpointermove=e=>{dx=e.clientX/innerWidth-.5;dy=e.clientY/innerHeight-.5};
- drawIndex=time=>{
-  if(active)return;
-  const {sin,cos,PI}=Math;
-  g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,680,510);
-  g.globalCompositeOperation='lighter';
-  const yaw=.32+time*.17+dx*.55,pitch=.65+.22*sin(time*.35)+dy*.44;
-  const ca=cos(yaw),sa=sin(yaw),ct=cos(pitch),st=sin(pitch);
-  for(let i=0;i<115;i++){
-   let v=2*PI*i/115,alpha=.13+.36*(.5+.5*cos(v*3+time*.53));
-   g.beginPath();
-   for(let j=0;j<=214;j++){
-    const u=2*PI*j/214,phi=v+2*u+time*.25;
-    const r=144+51*cos(phi)+15*sin(3*u+time*.35);
-    let x=r*cos(u),y=r*sin(u),z=62*sin(phi)+58*sin(3*u+time*.4);
-    let X=x*ca-y*sa,Y=x*sa+y*ca;
-    let Z=Y*st+z*ct,F=1+Z*.00065;
-    let xx=340+X*F*1.19,yy=255+(Y*ct-z*st)*F;
-    if(j)g.lineTo(xx,yy);else g.moveTo(xx,yy);
-   }
-   g.strokeStyle='hsla('+(198+31*sin(v+time*.18))+',54%,'+(60+16*cos(2*v))+'%,'+alpha+')';
-   g.lineWidth=i%10===0?1.05:.62;g.stroke();
+ // Keep each preview in its row. Only decode clips while their row is visible.
+ const visible=new Set();
+ const sync=()=>{
+  for(const video of visible){
+   if(art.paused||document.hidden)video.pause();
+   else if(video.paused)video.play().catch(()=>{});
   }
-  g.globalCompositeOperation='source-over';
  };
- drawIndex(clock);
- const trailerLabel=$('.trailerlabel');
- function release(a){
-  if(!active||(a&&active!==a))return;
-  active.classList.remove('preview');active=null;
-  holder.querySelector('video')?.pause();holder.replaceChildren();trailerLabel.textContent='';
-  group.classList.remove('previewing');drawIndex?.(clock);
+ const previews=new IntersectionObserver(changes=>{
+  for(const {target,isIntersecting} of changes){
+   if(isIntersecting&&target.isConnected)visible.add(target);
+   else {visible.delete(target);target.pause()}
+  }
+  sync();
+ });
+ function stopPreviews(){
+  previews.disconnect();
+  for(const video of visible)video.pause();
+  visible.clear();
  }
- clearTeaser=()=>release();
- function show(a,p){
-  if(active===a||index!==-1)return;
-  release();if(!film(p)&&!poster(p))return;
-  active=a;active.classList.add('preview');
-  const clip=film(p)?document.createElement('video'):document.createElement('img');
-  if(film(p)){
-   clip.muted=true;clip.defaultMuted=true;clip.playsInline=true;clip.loop=true;clip.preload='auto';
-   if(poster(p))clip.poster=poster(p);
-   clip.src=film(p);clip.setAttribute('aria-label',p.name+mx(' 预告片',' teaser'));
-  }else{clip.src=poster(p);clip.alt=p.name}
-  holder.replaceChildren(clip);group.classList.add('previewing');trailerLabel.textContent=p.name+'   /   '+t(p.topic);
-  clip.onerror=()=>{if(active===a)release(a)};
-  if(film(p)&&!art.paused)clip.play().catch(()=>{});
+ document.addEventListener('visibilitychange',sync);
+ experiment={sync,destroy(){
+  stopPreviews();
+  document.removeEventListener('visibilitychange',sync);
+ }};
+ function preview(container,p){
+  function cover(){
+   if(poster(p)){
+    const image=document.createElement('img');
+    image.alt='';image.loading='lazy';
+    image.onerror=()=>image.remove();
+    image.src=poster(p);container.append(image);
+   }
+  }
+  if(!film(p)){cover();return}
+  const video=document.createElement('video');
+  video.defaultMuted=true;video.muted=true;video.loop=true;
+  video.playsInline=true;video.preload=poster(p)?'none':'metadata';
+  if(poster(p))video.poster=poster(p);
+  video.onerror=()=>{
+   previews.unobserve(video);visible.delete(video);video.remove();cover();
+  };
+  video.src=film(p);container.append(video);previews.observe(video);
  }
  function refresh(reset,append=false){
-  release();
+  if(!append)stopPreviews();
   if(reset)catalogue.limit=batchSize;
   const words=catalogue.term.trim().toLowerCase().split(/\s+/);
   const rows=data.filter(p=>(!catalogue.topic||catalogue.topic===p.topic[0])&&(!catalogue.year||catalogue.year===(p.yearText||'na'))&&words.every(q=>p.search.includes(q)));
@@ -340,10 +244,17 @@ function directory(){
   const entries=$('#entries');
   const start=append?entries.querySelectorAll('.work').length:0;
   const shown=rows.slice(start,catalogue.limit);
-  let html='',last=rows[start-1]?.yearText??null;
+  let html='';
   for(const p of shown){
-   if(last!==p.yearText){last=p.yearText;html+='<h3 class="yearLabel">'+safe(yearTitle(last))+'</h3>'}
-   html+='<a class="work" href="'+href(p)+'"><div><span>'+safe(list?(p.paperTitle||t(p.title)):p.name)+'</span><small>'+safe(list?(p.author||t(p.topic)):t(p.title))+'</small></div><div class="workInfo"><b>'+safe(t(p.topic))+'</b><small>'+role(p)+'</small></div></a>';
+   const name=list?(p.paperTitle||t(p.title)):p.name;
+   const subtitle=list?(p.author||t(p.topic)):t(p.title);
+   const yearText=safe(yearTitle(p.yearText));
+   html+='<a class="work" href="'+href(p)+'">'+
+    '<div class="workMedia" aria-hidden="true"><i>'+yearText+'</i></div>'+
+    '<div class="workText"><div class="workMeta">'+yearText+'<i></i>'+safe(t(p.topic))+'</div>'+
+    '<h2>'+safe(name)+'</h2><small>'+safe(subtitle)+'</small></div>'+
+    '<div class="workTail"><small>'+role(p)+'</small>'+
+    '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div></a>';
   }
   const batch=document.createElement('div');
   batch.className='batch';
@@ -353,9 +264,9 @@ function directory(){
   $('#more').hidden=catalogue.limit>=rows.length;
   $('#more').textContent=mx('加载更多 · 还剩 '+(Math.max(0,rows.length-catalogue.limit))+' 项','Load more · '+(Math.max(0,rows.length-catalogue.limit))+' remaining');
   batch.querySelectorAll('.work').forEach((a,i)=>{
-   a.onpointerenter=e=>{if(e.pointerType==='mouse'||e.pointerType==='pen')show(a,shown[i])};
-   a.onpointerleave=()=>release(a);
-   a.onclick=()=>{catalogue.scroll=scrollY;catalogue.source=list?'#papers':'#research';release(a)};
+   a.style.setProperty('--delay',Math.min(i,4)*85+'ms');
+   preview(a.querySelector('.workMedia'),shown[i]);
+   a.onclick=()=>{catalogue.scroll=scrollY;catalogue.source=list?'#papers':'#research'};
   });
  }
  query.oninput=()=>{catalogue.term=query.value;refresh(true)};
@@ -435,7 +346,7 @@ function navState(){
  $('.progress').style.width=(100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))+'%';
 }
 function render(change=true){
- const keep=change?0:current;const oldIndex=index;const oldScroll=scrollY;clearTeaser?.();clearTeaser=null;
+ const keep=change?0:current;const oldIndex=index;const oldScroll=scrollY;
  if(observer)observer.disconnect();
  document.querySelectorAll('#nav a').forEach(a=>{a.onblur=null;a.onpointerleave=null});const lastVideo=$('video');if(lastVideo)lastVideo.pause();
  pageScope?.abort();pageScope=null;experiment?.destroy?.();experiment=null;autoPlay=true;
@@ -469,11 +380,28 @@ function render(change=true){
 }
 $('#menu').onclick=()=>menu(!$('#nav').classList.contains('show'));
 $('#language').onclick=()=>{lang=1-lang;render(false)};
-$('#pause').onclick=()=>{art.toggle();updatePause();syncPlayback();if(art.paused)$('video')?.pause();else if(sections[current]?.classList.contains('movie')||index===-1)$('video')?.play().catch(()=>{})};
-document.addEventListener('click',e=>{if(!e.target.closest('#menu'))menu(false);let a=e.target.closest('a');if(a&&a.hash===location.hash&&a.hash)jump(0)});
-window.addEventListener('hashchange',()=>render());
+$('#pause').onclick=()=>{art.toggle();updatePause();syncPlayback();if(index===-1)return;if(art.paused)$('video')?.pause();else if(sections[current]?.classList.contains('movie'))$('video')?.play().catch(()=>{})};
+// The toggle replaces its SVG. Check the original click path even if the icon was detached.
+document.addEventListener('click',e=>{
+ if(e.composedPath().includes($('#menu')))return;
+ if($('#nav').classList.contains('show'))menu(false);
+ const a=e.target.closest('a');
+ if(a&&a.hash===location.hash&&a.hash)jump(0);
+});
+$('#menu').addEventListener('keydown',e=>{
+ if(e.key==='ArrowDown'||(e.key==='Tab'&&!e.shiftKey&&$('#nav').classList.contains('show'))){
+  e.preventDefault();menu(true);$('#nav a').focus();
+ }
+});
+window.addEventListener('resize',()=>{
+ if(innerWidth>850&&$('#nav').classList.contains('show'))menu(false);
+});
+window.addEventListener('hashchange',()=>{
+ if(art.paused||motion.matches||!document.startViewTransition)return render();
+ document.startViewTransition(()=>render());
+});
 window.addEventListener('keydown',e=>{
- if(e.key==='Escape')menu(false);
+ if(e.key==='Escape'&&$('#nav').classList.contains('show')){menu(false);$('#menu').focus()}
  if(e.altKey||e.metaKey||e.ctrlKey||e.target.closest('input,textarea,select,video,button,[contenteditable]'))return;
  if(index===-1)return;
  if(['ArrowLeft','ArrowRight'].includes(e.key))location.hash=href(projects[(e.key==='ArrowRight'?index+1:(index<0?projects.length-1:index-1+projects.length))%projects.length]);
@@ -486,5 +414,5 @@ function animate(now){
  if(!art.paused&&now-lastTick>=32){clock+=Math.min(65,now-lastTick)/1000;lastTick=now;if(index===-1)drawIndex?.(clock);else if(!$('#experiment')||sections[current]?.contains($('#experiment')))paintExperiment(clock)}
  loopFrame=requestAnimationFrame(animate)
 }
-motion.onchange=()=>{art.paused=motion.matches;updatePause();syncPlayback();if(art.paused)$('video')?.pause()};
+motion.onchange=()=>{art.paused=motion.matches;updatePause();syncPlayback();if(index!==-1&&art.paused)$('video')?.pause()};
 render();loopFrame=requestAnimationFrame(animate);

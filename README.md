@@ -63,6 +63,6 @@ git push
 
 ## 主站和外部案例
 
-[site/app.js](site/app.js) 管理首页、研究目录和路由，[site/style.css](site/style.css) 提供视觉规范，[site/experiments.js](site/experiments.js) 提供动画和绘图工具。每个作者的代码仅在对应路由初始化。审稿时请检查脚本、网络请求和公开素材，页面代码与主站共用执行环境。
+[site/app.js](site/app.js) 管理首页、研究目录和路由，[site/style.css](site/style.css) 提供视觉规范，[site/experiments.js](site/experiments.js) 提供动画和绘图工具。[site/optics.js](site/optics.js) 绘制首页字标与三种光轨，首页展示研究目录排序最前的两篇已收录论文。动态在 [site/news.js](site/news.js) 中维护，收录日期采用北京时间，链接填写论文文件夹名。每个作者的代码仅在对应路由初始化。审稿时请检查脚本、网络请求和公开素材，页面代码与主站共用执行环境。
 
 [site/examples.txt](site/examples.txt) 列出内置外部案例，每行一个目录名。它们随主站一同更新。删除对应行即可在下次构建时撤下案例，清空该文件可隐藏全部案例。三个示意短片及练习由本站制作，THEval 封面为 AI 生成的虚构成年人物。团队论文只通过收录命令加入，保留独立的版本记录。

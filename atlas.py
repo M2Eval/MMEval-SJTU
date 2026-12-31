@@ -204,7 +204,7 @@ def build(chosen, draft=None, release=False):
     html, css = read("index.html"), read("style.css")
     records = json.dumps(rows, ensure_ascii=False).replace("<", r"\u003c")
     scripts = ["const projects=" + records + ";", "const pages=new Map();",
-               read("experiments.js"), read("news.js"), *experiments, read("app.js")]
+               read("experiments.js"), read("news.js"), read("optics.js"), *experiments, read("app.js")]
     js = "\n;\n".join(scripts)
     if release:
         js, css = bundle(js, "js"), bundle(css, "css")
