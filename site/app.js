@@ -60,6 +60,19 @@ const isNews=()=>location.hash==='#news';
 const isPapers=()=>location.hash==='#papers';
 // The homepage describes the group. Projects and their filters live in the directory.
 const isDirectory=()=>location.hash==='#research'||isPapers();
+const newsByDate=()=>[...updates].sort((a,b)=>b.date.localeCompare(a.date));
+function researchHeadlines(){
+ const rows=[];
+ for(const item of newsByDate()){
+  const paper=(item.links||[]).map(([id])=>projects.find(p=>p.id===id&&!p.private)).find(Boolean);
+  if(!paper)continue;
+  const date=item.date.replaceAll('-','.');
+  rows.push('<li><a href="'+href(paper)+'"><time datetime="'+attr(item.date)+'">'+safe(date)+'</time>'+
+   '<span>'+safe(t(item.title))+'</span><b aria-hidden="true">↗</b></a></li>');
+  if(rows.length===2)break;
+ }
+ return rows.length?'<ul class="headlines" aria-label="'+mx('近期研究动态','Recent research news')+'">'+rows.join('')+'</ul>':'';
+}
 let lens=0;
 function landing(){
  const perspectives=[
@@ -73,11 +86,14 @@ function landing(){
   '<div class="welcomeText"><div class="signature">'+mark+mx('多维 · 多模态质量评测','Quality evaluation · across modalities')+'</div>'+
   '<h1 aria-label="'+safe(brand)+'">'+wordmark()+'</h1>'+
   '<p>'+mx('我们研究视觉质量与多模态理解，探索模型如何感知、生成和推理。','We study visual quality and multimodal understanding through the way models perceive, generate, and reason.')+'</p>'+
-  '<div class="homeLinks"><a href="#research" class="enter">'+mx('探索研究','Explore research')+arrow+'</a><a class="newsLink" href="#news">'+mx('最新动态','Latest news')+arrow+'</a></div></div>'+
+  '<div class="homeLinks"><a href="#research" class="enter">'+mx('探索研究','Explore research')+arrow+'</a><a class="newsLink" href="#news">'+mx('全部动态','All news')+arrow+'</a></div>'+researchHeadlines()+'</div>'+
   '<div class="observatory"><canvas id="sculpture" width="1440" height="1280" aria-hidden="true"></canvas></div></div>'+
   '<div class="wrap lensBar"><div class="lenses" role="group" aria-label="'+mx('选择评测方向','Evaluation perspectives')+'">'+perspectives.map((item,i)=>'<button class="lens" aria-pressed="'+(lens===i)+'" aria-controls="lensQuestion"><span>'+num(i+1)+'</span>'+t(item[0])+'</button>').join('')+'</div>'+
   '<div id="lensQuestion" aria-live="polite"><span>'+t(perspectives[lens][1])+'</span></div></div></section>';
  const scene=$('.welcome');
+ scene.querySelectorAll('.headlines a').forEach(a=>a.onclick=()=>{
+  catalogue.scroll=0;catalogue.source='#news';
+ });
  const optics=observatoryArt(scene,projects.filter(p=>!p.private).slice(0,2),lens);
  drawIndex=optics.draw;
  experiment={destroy:optics.destroy};
@@ -100,7 +116,7 @@ function landing(){
 }
 
 function news(){
- const items=[...updates].sort((a,b)=>b.date.localeCompare(a.date));
+ const items=newsByDate();
  const format=new Intl.DateTimeFormat(lang?'en-GB':'zh-CN',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'});
  const arrow='<svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3.5 10h13M10 3.5l6.5 6.5-6.5 6.5"/></svg>';
  const entry=(item,i)=>{
