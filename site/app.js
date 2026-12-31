@@ -364,7 +364,8 @@ function render(change=true){
  document.documentElement.lang=lang?'en':'zh-CN';
  document.title=(p?p.name+' · '+t(p.topic):front?mx('多模态评测','Multimodal Evaluation'):bulletin?mx('动态','News'):isPapers()?mx('论文列表','Paper list'):mx('研究目录','Research'))+' | '+brand;
  $('#brand').textContent=brand;
- $('#nav').innerHTML='<a href="#/">'+mx('首页','Home')+'</a><a href="#news">'+mx('动态','News')+'</a><a href="#research">'+mx('研究','Research')+'</a>';
+ $('#nav').innerHTML='<a href="#/">'+mx('首页','Home')+'</a><a href="#news">'+mx('动态','News')+'</a><a href="#research">'+mx('研究','Research')+'</a>'+
+  '<a class="githubLink" href="https://github.com/M2Eval" target="_blank" rel="noopener noreferrer" aria-label="'+mx('M2Eval 的 GitHub 主页（新标签页）','M2Eval on GitHub (opens in a new tab)')+'">GitHub<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>';
  $('#nav').children[front?0:bulletin?1:2].setAttribute('aria-current','page');
  $('#language').textContent=lang?'中文':'EN';menu(false);updatePause();
  if(p)project(p);else {delete $('main').dataset.paper;if(front)landing();else if(bulletin)news();else directory()}
