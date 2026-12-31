@@ -2,17 +2,19 @@
 // Use a paper ID for an approved study or a site route such as "#research".
 const updates = [
   {
-    date: '2026-12-31',
-    tag: ['研究收录', 'Research'],
-    title: ['QualiaX 收录 MICE-Bench', 'MICE-Bench joins QualiaX'],
-    text: ['模型能否在创作和编辑图像时，保留多张参考图中的关键细节？MICE-Bench 用两类任务检验这项能力。', 'Can a model preserve details from several reference images? MICE-Bench tests this in both image creation and editing.'],
+    // https://icml.cc/Conferences/2026/Dates — Author Notification
+    date: '2026-04-30',
+    tag: ['论文录用', 'Paper acceptance'],
+    title: ['MICE-Bench 获 ICML 2026 录用', 'MICE-Bench accepted at ICML 2026'],
+    text: ['MICE-Bench 评测模型能否在图像创作与编辑中保留多张参考图的关键细节。', 'MICE-Bench tests how well models preserve details from multiple references when creating and editing images.'],
     links: [['mice-bench', '查看 MICE-Bench', 'Explore MICE-Bench']]
   },
   {
-    date: '2026-12-30',
-    tag: ['研究收录', 'Research'],
-    title: ['QualiaX 收录 Q-Real', 'Q-Real joins QualiaX'],
-    text: ['一张图乍看逼真，局部却可能出现失真。Q-Real 将整幅图的自然度评分与局部失真定位结合起来。', 'An image can look convincing at first glance yet contain local distortions. Q-Real pairs an overall naturalness score with the locations of those flaws.'],
+    // https://eccv.ecva.net/Conferences/2026/Dates — Final decisions
+    date: '2026-06-17',
+    tag: ['论文录用', 'Paper acceptance'],
+    title: ['Q-Real 获 ECCV 2026 录用', 'Q-Real accepted at ECCV 2026'],
+    text: ['Q-Real 评测模型能否判断生成图像的自然度，并定位和解释局部失真。', 'Q-Real evaluates how well models judge image naturalness and locate and explain distortions in generated images.'],
     links: [['q-real', '查看 Q-Real', 'Explore Q-Real']]
   },
   {

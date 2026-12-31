@@ -42,8 +42,8 @@ if(window.history && 'scrollRestoration' in window.history)window.history.scroll
 const unique=arr=>[...new Set(arr)];
 function normalize(p){
  const pair=(value,fallback='')=>Array.isArray(value)?[value[0]||value[1]||fallback,value[1]||value[0]||fallback]:[value||fallback,value||fallback];
- const r={...p,id:String(p.id),name:p.name||p.id,topic:pair(p.topic,'Research'),title:pair(p.title,p.name),summary:pair(p.summary),finding:pair(p.finding),author:p.author||'',paperTitle:p.paperTitle||'',links:p.links||[],stats:p.stats||[],axes:p.axes||[]};
- r.search=[r.name,r.id,r.author,r.paperTitle,r.year,...r.title,...r.topic,...r.summary,...(p.tags||[])].join(' ').toLowerCase();
+ const r={...p,id:String(p.id),name:p.name||p.id,topic:pair(p.topic,'Research'),title:pair(p.title,p.name),summary:pair(p.summary),finding:pair(p.finding),venue:p.venue||'',affiliations:pair(p.affiliations),shortAffiliations:pair(p.shortAffiliations),author:p.author||'',paperTitle:p.paperTitle||'',links:p.links||[],stats:p.stats||[],axes:p.axes||[]};
+ r.search=[r.name,r.id,r.author,r.paperTitle,r.venue,r.year,...r.affiliations,...r.shortAffiliations,...r.title,...r.topic,...r.summary,...(p.tags||[])].join(' ').toLowerCase();
  r.yearText=p.year?String(p.year):'';
  return r;
 }
@@ -183,7 +183,7 @@ function directory(){
  $('main').innerHTML='<section class="screen directory'+(list?' papers':'')+'"><div class="wrap" id="collection">'+
   '<div class="catalogueHead"><h1>'+heading+'</h1><small id="total" role="status"></small>'+
   '<a class="viewSwitch" href="'+(list?'#research':'#papers')+'">'+(list?mx('项目视图','Projects'):mx('论文列表','Paper list'))+'</a></div>'+
-  '<div class="filters"><label class="search"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.7"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="query" autocomplete="off" aria-label="'+mx('搜索研究','Search')+'" placeholder="'+mx('项目、论文、作者','Project, paper, author')+'"></label><select id="area" aria-label="'+mx('按方向筛选','Research area')+'"><option value="">'+mx('全部方向','All topics')+'</option>'+options(areas,k=>topics.get(k))+'</select><select id="year" aria-label="'+mx('按年份筛选','Year')+'"><option value="">'+mx('全部年份','All years')+'</option>'+options(years.map(k=>k||'na'),k=>yearTitle(k==='na'?'':k))+'</select><button id="clear" hidden>'+mx('重置','Reset')+'</button></div>'+
+  '<div class="filters"><label class="search"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.7"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="query" autocomplete="off" aria-label="'+mx('搜索研究','Search')+'" placeholder="'+mx('论文、作者、会议、机构','Paper, author, venue, institution')+'"></label><select id="area" aria-label="'+mx('按方向筛选','Research area')+'"><option value="">'+mx('全部方向','All topics')+'</option>'+options(areas,k=>topics.get(k))+'</select><select id="year" aria-label="'+mx('按年份筛选','Year')+'"><option value="">'+mx('全部年份','All years')+'</option>'+options(years.map(k=>k||'na'),k=>yearTitle(k==='na'?'':k))+'</select><button id="clear" hidden>'+mx('重置','Reset')+'</button></div>'+
   '<div id="entries"></div><button id="more" hidden></button></div></section>';
  const query=$('#query'),area=$('#area'),year=$('#year');
  query.value=catalogue.term;
@@ -249,10 +249,16 @@ function directory(){
    const name=list?(p.paperTitle||t(p.title)):p.name;
    const subtitle=list?(p.author||t(p.topic)):t(p.title);
    const yearText=safe(yearTitle(p.yearText));
+   const venue=p.venue?safe([p.venue,p.yearText].filter(Boolean).join(' ')):yearText;
+   const full=t(p.affiliations),short=t(p.shortAffiliations);
+   const names=list?full||short:short||full;
+   const affiliations=names?'<div class="affiliations" title="'+attr(full||short)+'">'+
+    '<svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="m2 7 8-4 8 4zM2 17h16M4 9v6m4-6v6m4-6v6m4-6v6"/></svg>'+
+    '<span>'+safe(names)+'</span></div>':'';
    html+='<a class="work" href="'+href(p)+'">'+
     '<div class="workMedia" aria-hidden="true"><i>'+yearText+'</i></div>'+
-    '<div class="workText"><div class="workMeta">'+yearText+'<i></i>'+safe(t(p.topic))+'</div>'+
-    '<h2>'+safe(name)+'</h2><small>'+safe(subtitle)+'</small></div>'+
+    '<div class="workText"><div class="workMeta"><strong>'+venue+'</strong><i></i>'+safe(t(p.topic))+'</div>'+
+    '<h2>'+safe(name)+'</h2><small>'+safe(subtitle)+'</small></div>'+affiliations+
     '<div class="workTail"><small>'+role(p)+'</small>'+
     '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div></a>';
   }
