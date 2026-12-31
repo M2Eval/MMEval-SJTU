@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180" role="img" aria-label="QualiaX">
+  <defs>
+    <linearGradient id="s" x1="0" y1=".2" x2="1" y2=".75">
+      <stop stop-color="#51dfff"/><stop offset=".48" stop-color="#d4edff"/>
+      <stop offset=".73" stop-color="#ac90ff"/><stop offset="1" stop-color="#ffbddd"/>
+    </linearGradient>
+    <radialGradient id="sky">
+      <stop stop-color="#202957"/><stop offset="1" stop-color="#060d20"/>
+    </radialGradient>
+    <ellipse id="orbit" rx="74" ry="56" transform="rotate(-39)" fill="none" stroke="url(#s)" stroke-width=".82"/>
+    <g id="field">
+      <use href="#orbit"/><use href="#orbit" transform="rotate(3)"/>
+      <use href="#orbit" transform="rotate(6)"/><use href="#orbit" transform="rotate(9)"/>
+    </g>
+  </defs>
+  <circle cx="90" cy="90" r="88" fill="url(#sky)"/>
+  <g transform="translate(90 90)" opacity=".66">
+    <use href="#field"/><use href="#field" transform="rotate(12)"/>
+    <use href="#field" transform="rotate(24)"/><use href="#field" transform="rotate(36)"/>
+    <use href="#field" transform="rotate(48)"/><use href="#field" transform="rotate(60)"/>
+  </g>
+  <path fill="url(#s)" d="M44 52C86 48 99 133 135 126C90 141 81 56 44 52ZM39 133C85 97 92 60 146 44C88 75 89 113 39 133Z"/>
+  <circle cx="39" cy="51" r="3.3" fill="#84f8ff"/>
+  <circle cx="140" cy="129" r="3.3" fill="#ffb9e3"/>
+</svg>
