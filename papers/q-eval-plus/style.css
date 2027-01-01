@@ -1,0 +1,182 @@
+.qe {--warm:#ecc693;--edge:1px solid var(--line)}
+.qe[id=overview] {padding-bottom:0}
+.qe .wrap {min-width:0}
+.qe .wrap.base {margin:0 auto}
+.qe .qeGrid, .qe .qeColumns {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%}
+.qe .qeGrid>*, .qe .qeColumns>* {min-width:0}
+.qe .qeColumns {align-items:start;margin-top:42px}
+.qe .qeIntro h2 {font-size:clamp(30px,2.6vw,46px);line-height:1.18;margin:12px 0 20px;max-width:26ch}
+.qe .qeIntro p {max-width:54ch}
+.qe h2:lang(zh-CN) {max-width:100%;white-space:pre-line;line-height:1.32;letter-spacing:0}
+.qe .qeIntro h2:lang(zh-CN) {max-width:100%;font-size:clamp(22px,2.42vw,44px)}
+.qe .qeIntro .actions {column-gap:clamp(13px,1.45vw,25px)}
+.qe #example .photo a {cursor:zoom-in}
+.qe h1 span {font-size:.74em;vertical-align:top;color:var(--blue)}
+.qe h2 {line-height:1.12;max-width:27ch}
+.qe h3 {font:400 clamp(25px,2.35vw,42px)/1.22 var(--serif);letter-spacing:-.025em;margin:0 0 10px}
+.qe p {line-height:1.72}
+.qe p+p {margin-top:18px}
+.qe small, .qe .reason, .qe #feedback {font-size:15px;color:var(--body);line-height:1.65}
+.qe small {display:block;margin-top:14px}
+.qe a:hover, .qe summary:hover, .qe button:not(.primary):hover {color:var(--blue)}
+.qe [hidden] {display:none!important}
+.qe .qeStage {position:relative;width:100%;margin:0 auto 32px}
+.qe .qeLens {--split:50%;position:relative;aspect-ratio:1.16;width:100%;isolation:isolate}
+.qe .qeArt, .qe .qeArt img, .qe .qeLens input {position:absolute;inset:0;width:100%;height:100%;margin:0}
+.qe .qeArt {mask-image:radial-gradient(ellipse closest-side,#000 58%,#000c 78%,transparent 100%);overflow:hidden}
+.qe .qeArt img {object-fit:cover;object-position:center 46%}
+.qe .qeArt img:first-child {object-position:50% 55%;transform:translateX(calc(var(--split) * .43));width:100%}
+.qe .qeArt img:last-child {transform:translateX(calc((var(--split) - 100%) * .37));clip-path:inset(0 calc((100% - var(--split)) * .63) 0 0)}
+.qe .qeSplit {position:absolute;top:6%;height:88%;left:var(--split);width:1px;background:linear-gradient(transparent,#fff 15% 85%,transparent);box-shadow:0 0 10px #0005}
+.qe .qeSplit i {display:grid;place-items:center;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border:1px solid #fffe;border-radius:50%;color:white;background:#07121c85;width:42px;height:42px;font:20px/1 Arial;backdrop-filter:blur(8px)}
+.qe .qeLens input {opacity:0;z-index:3;cursor:ew-resize;touch-action:pan-y}
+.qe .qeLens:focus-within .qeSplit i {outline:3px solid var(--blue);outline-offset:4px}
+.qe .qeTags, .qe .qeLegend, .qe .between, .qe .qeVote, .qe .votes, .qe .qe-player, .qe .tabs>div {display:flex;align-items:center;gap:14px}
+.qe .qeTags {position:absolute;bottom:15%;left:18%;right:18%;justify-content:space-between}
+.qe .qeTags span {color:white;background:#08131ee6;font:14px monospace;border:1px solid #ffffff36;padding:7px 12px;border-radius:5px}
+.qe .qeLegend {position:absolute;top:100%;width:100%;justify-content:center;font-size:14px;color:var(--body)}
+.qe .qeLegend i {width:24px;height:1px;background:var(--line)}
+.qe .between {justify-content:space-between}
+.qe .qeDemo, .qe .qeNarrow {max-width:1180px}
+.qe .qeDemo h2 {margin:14px 0 20px;font-size:clamp(34px,3.3vw,58px)}
+.qe .tabs {border-bottom:var(--edge);flex-wrap:wrap;gap:10px 24px}
+.qe .tabs>div:first-child {gap:26px}
+.qe .tabs>div:first-child button {padding:12px 0;border-bottom:2px solid transparent}
+.qe .tabs>div:first-child button[aria-pressed=true] {border-color:var(--blue)}
+.qe .tabs button {font-weight:500;color:var(--muted)}
+.qe .tabs button[aria-pressed=true], .qe .switch [aria-pressed=true], .qe .score {color:var(--blue)}
+.qe #clipIndex {font:14px monospace;margin-left:16px}
+.qe .arrow {border:1px solid #adc8df69;border-radius:50%;font:24px/1 var(--serif);width:32px;height:32px;padding-bottom:4px}
+.qe .pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.qe .photo {position:relative;display:block;width:100%;overflow:hidden;border-radius:6px}
+.qe .photo b {position:absolute;top:12px;left:12px;background:#07131ee3;color:white;border-radius:4px;padding:3px 11px;pointer-events:none}
+.qe #example, .qe #clips {text-align:center}
+.qe h4 {font-size:clamp(16px,1.35vw,22px);font-weight:500;margin:17px 0;line-height:1.45;text-wrap:balance}
+.qe #example img, .qe .photo video {display:block;width:100%;height:clamp(248px,36svh,420px);object-fit:cover;object-position:center 55%}
+.qe .photo video {object-fit:contain;background:#040609}
+.qe .single {width:min(100%,580px);margin:auto}
+.qe .score {margin-top:8px;font-variant-numeric:tabular-nums}
+.qe .qeVote, .qe .votes {justify-content:center}
+.qe .single button, .qe .votes button, .qe .qeVote button {border:1px solid #b1dbec66;border-radius:40px;min-width:140px;padding:7px 18px}
+.qe .single button {margin:12px 6px 0}
+.qe .single [aria-pressed=true], .qe .votes [aria-pressed=true], .qe .qeVote [aria-pressed=true] {color:#09121b!important;background:var(--blue)}
+.qe .reason, .qe #feedback {margin:12px auto 0;text-wrap:balance;max-width:80ch}
+.qe .qe-player {font-variant-numeric:tabular-nums;color:var(--body);padding:12px 0;border-bottom:var(--edge)}
+.qe #seek {accent-color:var(--blue);flex:1;min-width:0}
+.qe #play {width:32px}
+.qe .qeStack {height:5px;background:var(--warm);margin:38px 0 16px}
+.qe .qeStack i {display:block;height:100%;width:72.7273%;background:var(--blue)}
+.qe .qeTotals {font:clamp(36px,4vw,65px) var(--serif);color:var(--blue);margin-bottom:36px}
+.qe .qeTotals div+div {color:var(--warm);text-align:right}
+.qe .qeTotals span {display:block;color:var(--body);font:16px/1.65 Arial}
+.qe .qeGallery {display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:5px;aspect-ratio:1.07}
+.qe .qeGallery img {width:100%;height:100%;object-fit:cover;min-height:0}
+.qe .qeGallery img:first-child {grid-column:span 2;grid-row:span 2}
+.qe .qeGallery img:last-child {grid-column:span 2;object-position:center 65%}
+.qe .qeFair {display:block;width:100%;height:clamp(170px,27svh,315px);object-fit:cover;object-position:50% 64%}
+.qe .qeColumns>div>.qeFair, .qe .qeColumns .pair {margin:20px 0}
+.qe .qeColumns h3, .qe .qeEquation b {color:var(--blue)}
+.qe .qeOwl img {width:100%;height:clamp(180px,30svh,345px);object-fit:cover;object-position:center 19%}
+.qe .qeMeasures>div {padding:9px 0;border-bottom:var(--edge);color:var(--body)}
+.qe .qeMeasures b {font:24px var(--serif);color:var(--warm)}
+.qe .qeEquation {font:clamp(20px,2vw,34px) var(--serif);margin-top:20px}
+.qe #prompts {flex-wrap:wrap}
+.qe#prompt-examples .tabs, .qe .qeNarrow .tabs {margin-top:24px}
+.qe select {padding:8px 12px;border-radius:5px;border:var(--edge);color:var(--ink);background:#13202b;max-width:100%;font:inherit}
+.qe #promptVariant, .qe .filters {margin:16px 0}
+.qe [data-copy] {color:var(--blue)!important}
+.qe pre {margin:20px 0;font:clamp(13px,1.1vw,16px)/1.75 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;padding:22px 26px;border-left:2px solid var(--blue);background:#0b131cbb;color:#d4e4ef}
+.qe .qe-scroll {overflow:auto}
+.qe table {border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.qe td, .qe th {text-align:right;padding:11px 14px;border-bottom:var(--edge)}
+.qe th {text-align:right;color:var(--body);font-weight:400}
+.qe td:first-child, .qe th:first-child {text-align:left}
+.qe td[data-col] {background:linear-gradient(90deg,#b1dbec19 var(--ratio),transparent 0) no-repeat center/100% 65%}
+.qe .ours {color:var(--blue)}
+.qe .ours td[data-col] {background-image:linear-gradient(90deg,#80c9ec3d var(--ratio),transparent 0)}
+.qe td b {color:var(--warm)}
+.qe td u {text-underline-offset:4px}
+.qe details {margin:14px 0}
+.qe summary {color:var(--blue);cursor:pointer;margin:6px 0}
+.qe .qeChart>span {color:var(--muted)}
+.qe .qeBar {display:grid;grid-template-columns:1fr auto;gap:11px;align-items:end;margin-top:28px}
+.qe .qeBar b {font:32px var(--serif)}
+.qe .qeBar div {grid-column:1/-1;height:8px;background:#ffffff10}
+.qe .qeBar i {height:100%;display:block;background:#849eaf}
+.qe .qeBar:last-child i {background:var(--warm)}
+.qe .qeBar:last-child b {color:var(--warm)}
+.qe#citation h2 {max-width:34ch}
+.qe .authors, .qe .institutions {display:flex;flex-wrap:wrap;gap:2px 16px}
+.qe .institutions, .qe .journal {color:var(--body);margin:8px 0}
+.qe sup {color:var(--blue);margin:0 3px}
+.qe .qeAbstract {margin:28px 0;border-block:var(--edge);padding:20px 0 8px}
+.qe .pager {border-top:var(--edge);margin-top:38px;padding-top:25px;display:flex;justify-content:space-between}
+@media(max-width:980px){
+.qe .qeGrid {gap:4%}
+.qe .qeIntro h2 {font-size:28px}
+.qe .actions {gap:15px}
+.qe .qeLegend {font-size:12px;gap:6px}
+.qe .qeLegend i {width:12px}
+.qe .tabs {padding-bottom:9px}
+.qe .qeTags {left:11%;right:11%}
+.qe .qeGallery {aspect-ratio:.82}
+}
+@media(max-width:760px){
+.qe .qeGrid, .qe .qeColumns {grid-template-columns:100%;gap:30px}
+.qe .qeStage {grid-row:1;width:min(94%,390px);margin-bottom:12px}
+.qe .qeLens {aspect-ratio:1.34}
+.qe .qeTags span {font-size:11px;padding:5px 8px}
+.qe .qeTags {left:15%;right:15%}
+.qe .qeSplit i {width:32px;height:32px;font-size:15px}
+.qe .qeIntro .actions {column-gap:12px}
+.qe .qeIntro h2:lang(zh-CN) {font-size:clamp(20px,6.4vw,29px)}
+.qe .qeIntro h2 {font-size:clamp(23px,6.5vw,32px);margin:10px 0 14px}
+.qe h1 {font-size:clamp(60px,17vw,88px);margin:12px 0}
+.qe h2 {font-size:clamp(30px,8vw,42px)}
+.qe .kicker {font-size:12px;gap:10px;flex-wrap:wrap}
+.qe .actions {font-size:14px;margin:18px 0 0;gap:12px}
+.qe .primary {padding:10px 16px}
+.qe .wrap.base {margin:26px auto 0;padding:22px 0 26px}
+.qe .scroll {display:none}
+.qe .stats {width:100%;justify-content:space-between;gap:8px;flex-wrap:nowrap}
+.qe .stats b {font-size:clamp(24px,7.3vw,38px)}
+.qe .stats span {font-size:clamp(11px,2.9vw,15px);line-height:1.35}
+.qe .qeGallery {aspect-ratio:1.28}
+.qe .qeColumns {margin-top:24px}
+.qe .tabs, .qe .qe-player, .qe .switch {font-size:14px}
+.qe .tabs>div:first-child {gap:13px}
+.qe .tabs>div.switch {width:100%;gap:9px}
+.qe #clipIndex {margin-left:auto}
+.qe #example .pair, .qe #frames {grid-template-columns:100%;gap:9px}
+.qe #example img, .qe .photo video {height:auto;aspect-ratio:1.85}
+.qe .photo video {aspect-ratio:16/9}
+.qe .photo b {font-size:12px;top:6px;left:6px}
+.qe .qe-player {gap:6px}
+.qe .qe-player span:last-child {display:none}
+.qe .single button, .qe .votes button, .qe .qeVote button {font-size:14px;min-width:105px;padding:7px 12px}
+.qe .qeFair {height:190px}
+.qe .qeMeasures {font-size:14px}
+.qe .qeGallery img {min-width:0}
+.qe pre {padding:14px}
+.qe select {font-size:14px}
+.qe .qeNarrow .tabs {margin-top:10px}
+.qe .qeNarrow .tabs #prompts {gap:9px}
+.qe #scores thead {display:none}
+.qe #scores, .qe #scores tbody, .qe #scores tr, .qe #scores td {display:block}
+.qe #scores tr {border-bottom:var(--edge);padding:12px 0}
+.qe #scores td {border:0;padding:4px 6px;font-size:14px}
+.qe #scores td:first-child {font-weight:600;margin-bottom:5px}
+.qe #scores td[data-col] {display:flex;justify-content:space-between;background-size:100% 80%}
+.qe #scores td[data-col]:before {content:attr(data-col);color:var(--body)}
+.qe .pager em {font-size:24px}
+.qe .pager {font-size:13px}
+}
+@media(max-width:430px){
+.qe .qeIntro .actions {font-size:13px;column-gap:9px}
+.qe .qeIntro .actions .primary {padding:10px 13px}
+}
+@media(max-width:375px){
+.qe .qeIntro .actions {font-size:12px;gap:7px}
+.qe .qeIntro .actions .primary {padding:8px 10px}
+.qe .qeLegend {font-size:11px}
+}
