@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Q-Eval+ evaluates the visual quality and text alignment of generated images and videos through absolute scoring and relative comparison.">
+<title>Q-Eval+</title>
+<meta name="citation_title" content="Q-Eval+: From Absolute to Relative Quality Evaluation for Text-to-Vision Content">
+<meta name="subtitle" content="From Absolute to Relative Quality Evaluation for Text-to-Vision Content">
+<meta name="subtitle-zh" content="文本生成图像与视频的质量评价：从绝对评分到相对比较">
+<meta name="topic" content="Visual Quality Assessment">
+<meta name="topic-zh" content="视觉质量评价">
+<meta name="year" content="2026">
+<meta name="cover" content="assets/fox-b.png">
+<meta name="asset" content="assets/ball-a.jpeg">
+<meta name="asset" content="assets/ball-a.mp4">
+<meta name="asset" content="assets/ball-b.jpeg">
+<meta name="asset" content="assets/ball-b.mp4">
+<meta name="asset" content="assets/balloons-a.jpeg">
+<meta name="asset" content="assets/balloons-b.png">
+<meta name="asset" content="assets/blocks-a.png">
+<meta name="asset" content="assets/blocks-b.png">
+<meta name="asset" content="assets/chute-a.mp4">
+<meta name="asset" content="assets/chute-b.mp4">
+<meta name="asset" content="assets/fair.jpeg">
+<meta name="asset" content="assets/fair.png">
+<meta name="asset" content="assets/figure-2.png">
+<meta name="asset" content="assets/figure-6.png">
+<meta name="asset" content="assets/figure-7.png">
+<meta name="asset" content="assets/fire-a.mp4">
+<meta name="asset" content="assets/fire-b.mp4">
+<meta name="asset" content="assets/fox-a.png">
+<meta name="asset" content="assets/fox-b.png">
+<meta name="asset" content="assets/kitten-a.png">
+<meta name="asset" content="assets/kitten-b.png">
+<meta name="asset" content="assets/lotus-a.mp4">
+<meta name="asset" content="assets/lotus-b.mp4">
+<meta name="asset" content="assets/owl.jpeg">
+<meta name="asset" content="assets/pack.jpeg">
+<meta name="asset" content="assets/pack.png">
+<meta name="asset" content="assets/reef-a.mp4">
+<meta name="asset" content="assets/reef-b.mp4">
+<meta name="asset" content="assets/rides.jpeg">
+<meta name="asset" content="assets/rides.png">
+<meta name="asset" content="assets/space-a.jpeg">
+<meta name="asset" content="assets/space-a.mp4">
+<meta name="asset" content="assets/space-b.jpeg">
+<meta name="asset" content="assets/space-b.mp4">
+<meta name="asset" content="assets/wolf.jpeg">
+<meta name="asset" content="assets/wolf.png">
+<meta property="og:title" content="Q-Eval+ · From Absolute to Relative Quality Evaluation for Text-to-Vision Content">
+<meta property="og:description" content="Explore 1.32 million human annotations of visual quality and text alignment in generated images and videos.">
+<meta property="og:type" content="article">
+<meta name="author" content="Zicheng Zhang, Shushi Wang, Farong Wen, Chunyi Li, Wei Wang, Xiaoyu Li, Guangtao Zhai, Xiaohong Liu">
+<meta name="venue" content="TPAMI">
+<meta name="affiliations" content="Shanghai Jiao Tong University · Meituan">
+<meta name="affiliations-zh" content="上海交通大学 · 美团">
+<meta name="affiliations-short" content="SJTU · Meituan">
+<meta name="affiliations-short-zh" content="上海交大 · 美团">
+<meta name="theme" content="image">
+</head>
+<body>
+<section class="screen qe" id="overview" data-label="Overview" data-label-zh="概览">
+<div class="wrap reveal qeGrid">
+<div class="qeIntro">
+<div class="kicker">TPAMI 2026<i></i><span data-zh="Zicheng Zhang 等">Zicheng Zhang et al.</span></div>
+<h1>Q-Eval<span>+</span></h1>
+<h2 data-zh="生成的图像或视频质量如何？&#10;两个样本中，哪个更好？">How good is a generated image or video? Which one is better?</h2>
+<p data-zh="Q-Eval+ 结合单个样本的评分和成对比较的偏好，衡量视觉质量与生成内容对提示词的符合程度。">Q-Eval+ combines individual scores and pairwise preferences to measure visual quality and how closely each result follows the prompt.</p>
+<div class="actions"><button class="primary" data-go="experience" data-zh="试一试 ↓">Try it ↓</button><a class="link" href="https://doi.org/10.1109/TPAMI.2026.3751387" target="_blank" rel="noopener" data-zh="论文 ↗">Paper ↗</a>
+<a class="link" href="https://github.com/Q-Future/Q-Eval-plus" target="_blank" rel="noopener" data-zh="代码 ↗">Code ↗</a>
+<a class="link" href="https://huggingface.co/datasets/q-future/q-eval-plus" target="_blank" rel="noopener" data-zh="数据集 ↗">Dataset ↗</a><button class="link" data-go="citation">BibTeX</button></div>
+</div>
+<div class="qeStage">
+<div class="qeLens" id="lens">
+<div class="qeArt"><img src="assets/fox-b.png" alt="B"><img src="assets/fox-a.png" alt="A"></div>
+<div class="qeSplit"><i>‹　›</i></div>
+<input type="range" id="wipe" min="0" max="100" value="50" aria-label="Compare images A and B">
+<div class="qeTags"><span>A　2.67</span><span>B　4.67</span></div>
+</div>
+<div class="qeLegend"><span data-zh="视觉质量 · 平均分，满分 5 分">Visual quality · Mean score out of 5</span><i></i><span data-zh="拖动比较">Drag to compare</span></div>
+</div></div>
+<div class="wrap base"><div class="stats"><div><b>100K</b><span data-zh="单个样本">Individual samples</span></div><div><b>120K</b><span data-zh="成对样本">Paired examples</span></div><div><b>1.32M</b><span data-zh="人工标注">Human annotations</span></div></div><button class="scroll" data-go="experience"><i></i><span data-zh="了解研究">Explore the study</span></button></div>
+</section>
+
+<section class="screen qe" id="experience" data-label="Interactive demo" data-label-zh="交互体验">
+<div class="wrap reveal qeDemo">
+<div class="kicker">01<i></i><span data-zh="交互体验">Interactive demo</span></div><h2 data-zh="你会选哪一个？">What would you choose?</h2>
+<div class="tabs between" id="demo">
+<div><button id="abs" data-zh="绝对评分">Absolute scoring</button><button id="rel" aria-pressed="true" data-zh="相对比较">Relative comparison</button></div>
+<div class="switch"><button id="image" aria-pressed="true" data-zh="图像">Image</button> / <button id="video" data-zh="视频">Video</button><span id="clipIndex" aria-live="polite"></span><button class="arrow" id="prev" aria-label="Previous example">‹</button><button class="arrow" id="next" aria-label="Next example">›</button></div>
+</div>
+<div id="example" aria-live="polite"></div>
+<div id="clips" hidden><h4 id="topic"></h4><div class="pair" id="frames"></div>
+<div class="qe-player"><button id="play" aria-label="Play videos">▶</button><span id="count"></span><input type="range" id="seek" min="0" max="1" step="0.01" value="0" aria-label="Playback time"><span data-zh="同步播放">Sync playback</span></div>
+<h4 id="ask"></h4><div class="votes"><button data-zh="视频 A">Video A</button><button data-zh="视频 B">Video B</button></div><p id="feedback" role="status"></p></div>
+
+</div></section>
+
+<section class="screen qe" id="dataset" data-label="Dataset" data-label-zh="数据集">
+<div class="wrap reveal qeGrid">
+<div><div class="kicker">02<i></i><span data-zh="数据集 · 图 2">Dataset · Fig. 2</span></div><h2 data-zh="132 万条人工标注">1.32 million human judgments</h2>
+<p data-zh="我们用描述物体、属性和互动关系的提示词生成图像和视频。标注者分别评判画面的视觉质量和内容与文本的一致性。">We generate images and videos from prompts describing objects, their attributes and their interactions. For each result, annotators judge visual quality separately from how well it matches the prompt.</p>
+<div class="qeStack"><i></i></div>
+<div class="between qeTotals"><div>960K<span data-zh="绝对评分">Absolute ratings</span></div><div>360K<span data-zh="相对判断">Relative judgments</span></div></div>
+<a class="link" href="assets/figure-2.png" target="_blank" rel="noopener" data-zh="查看数据构建原图 ↗">View the dataset pipeline ↗</a>
+</div>
+<div class="qeGallery"><img src="assets/pack.png" alt="Wolves"><img src="assets/kitten-b.png" alt="Kitten"><img src="assets/blocks-a.png" alt="Blocks"><img src="assets/balloons-b.png" alt="Balloons"><img src="assets/fair.png" alt="Fairground"></div>
+</div></section>
+
+<section class="screen qe" id="evaluation" data-label="Two tasks" data-label-zh="两种评价任务">
+<div class="wrap reveal">
+<div class="kicker">03<i></i><span data-zh="评价任务">Evaluation tasks</span></div><h2 data-zh="给一个样本打分，还是从两个样本中选优？">One score or a choice between two?</h2>
+<div class="qeColumns">
+<div><h3>Q-Eval-Abs</h3><p data-zh="质量如何？">How good is it?</p>
+<img class="qeFair" src="assets/fair.png" alt="A">
+<p data-zh="超过 200 名标注者独立为样本评分。专家对 5,000 个参考样本打分，用于检查每批标注的可靠性。">Over 200 annotators rated individual samples. Experts scored 5,000 reference samples to check the reliability of each batch.</p></div>
+<div><h3>Q-Eval-Rel</h3><p data-zh="哪个更好？为什么？">Which is better, and why?</p>
+<div class="pair"><div class="photo"><img class="qeFair" src="assets/fair.png" alt="A"><b>A</b></div><div class="photo"><img class="qeFair" src="assets/rides.png" alt="B"><b>B</b></div></div>
+<p data-zh="每对样本由三名专家评审。数据集包含 3 万个并排比较样本和 9 万道专家判断一致的选择题。">Three experts reviewed each pair. The dataset contains 30,000 side-by-side comparisons and 90,000 choice questions with unanimous judgments.</p></div>
+</div></div></section>
+
+<section class="screen qe" id="method" data-label="Q-Evaluator" data-label-zh="评价模型">
+<div class="wrap reveal qeGrid">
+<div><div class="kicker">04<i></i><span data-zh="评价模型 · 图 6–7">Q-Evaluator · Figs. 6–7</span></div><h2 data-zh="从整体场景到三个细节">From the whole scene to three details</h2>
+<p data-zh="我们在两项任务上微调 Qwen2.5-VL-7B-Instruct。每条提示词配一个或两个样本，每段视频均匀抽取四帧。">We fine-tune Qwen2.5-VL-7B-Instruct on both tasks. Each prompt comes with one or two samples. For videos, the model sees four evenly spaced frames per clip.</p>
+<p data-zh="绝对评分将平均意见分映射到五个等级。相对比较将两个样本与问题或指令一起呈现给模型。">For absolute scoring, we map mean opinion scores to five rating levels. For comparisons, the prompt pairs the samples with a question or instruction.</p>
+<div class="actions"><a class="link" href="assets/figure-6.png" target="_blank" rel="noopener" data-zh="训练提示词 · 图 6 ↗">Training prompts · Fig. 6 ↗</a><a class="link" href="assets/figure-7.png" target="_blank" rel="noopener" data-zh="评分示例 · 图 7 ↗">Scoring example · Fig. 7 ↗</a></div></div>
+<div class="qeOwl"><img src="assets/owl.jpeg" alt="Owl"><div class="qeMeasures">
+<div class="between"><span data-zh="整体：猫头鹰主持未来风格的会议">An owl leads a futuristic meeting</span><b>4</b></div><div class="between"><span data-zh="动物们聚在一起开会">Animals gather for a meeting</span><b>5</b></div><div class="between"><span data-zh="猫头鹰坐在中央发言">The owl speaks from the center</span><b>5</b></div><div class="between"><span data-zh="每只动物都穿着未来风格的服装">Every animal wears futuristic clothing</span><b>3</b></div>
+</div>
+<div class="qeEquation">0.5 × 4 + 0.5 × (5 + 5 + 3) / 3 ≈ <b>4.17</b></div>
+<small data-zh="文本一致性得分 · 整体得分和三个细节的平均分各占一半。">Alignment score · Equal weight for the scene and the mean of the details.</small></div>
+</div></section>
+
+<section class="screen qe" id="prompt-examples" data-label="Prompt templates" data-label-zh="提示词模板">
+<div class="wrap reveal qeNarrow">
+<div class="kicker">05<i></i><span data-zh="提示词模板">Prompt templates</span></div><h2 data-zh="如何向评价模型提问">How we ask the evaluator</h2>
+<p data-zh="这里收录 17 个训练与评测模板。可直接复制英文原文，用于复现实验。">Explore 17 training and evaluation prompts. Copy the original English text to reproduce an experiment.</p>
+<div class="tabs between"><div id="prompts"><button data-zh="视觉质量">Visual quality</button><button data-zh="文本一致性">Text alignment</button><button data-zh="相对比较">Comparison</button></div><button data-copy="prompt" data-zh="复制">Copy</button></div>
+<select id="promptVariant" aria-label="Comparison template" hidden></select>
+<pre id="prompt"></pre></div></section>
+
+<section class="screen qe" id="results" data-label="Benchmark results" data-label-zh="实验结果">
+<div class="wrap reveal qeNarrow">
+<div class="kicker">06<i></i><span data-zh="实验结果 · 表 II–III">Benchmark results · Tables II–III</span></div><h2 data-zh="模型与人的判断有多一致？">How closely do models agree with people?</h2>
+<div class="tabs between"><div id="tasks"><button>Q-Eval-Abs</button><button>Q-Eval-Rel</button></div><select id="level" aria-label="Evaluation level"><option data-zh="样本级">Instance level</option><option data-zh="模型级">Model level</option></select></div>
+<div class="filters"><select id="slice" aria-label="Evaluation subset"><option data-zh="图像 · 文本一致性">Image · Alignment</option><option data-zh="图像 · 视觉质量">Image · Visual quality</option><option data-zh="视频 · 文本一致性">Video · Alignment</option><option data-zh="视频 · 视觉质量">Video · Visual quality</option></select></div><p id="caption"></p><div class="qe-scroll"><table id="scores"></table></div>
+
+<small><span data-zh="选取自表 II 和表 III。每列最优值加粗，次优值加下划线。">Selected models from Tables II and III. Bold marks the best value and underlining marks second place.</span></small>
+<details><summary data-zh="指标定义">Metric definitions</summary><p data-zh="SRCC 衡量排序一致性，PLCC 衡量线性相关性。对称准确率要求交换顺序前后均答对。一致率衡量交换位置后是否仍选择同一样本。单选与多选分别报告对应题型的准确率。">SRCC measures agreement in rank. PLCC measures linear correlation. Symmetric accuracy requires a correct choice in both orders. Consistency measures whether the same sample is preferred after swapping sides. Single and multiple choice report accuracy on the corresponding questions.</p></details>
+<a class="link" href="https://doi.org/10.1109/TPAMI.2026.3751387" target="_blank" rel="noopener" data-zh="完整结果 ↗">View full results ↗</a>
+</div></section>
+
+<section class="screen qe" id="joint" data-label="Joint training" data-label-zh="联合训练">
+<div class="wrap reveal">
+<div class="kicker">07<i></i><span data-zh="联合训练">Joint training</span></div><h2 data-zh="联合训练让两项任务都受益">Joint training improves both tasks</h2>
+<p data-zh="同时训练两项任务后，绝对评价的平均相关系数从 0.7302 提升到 0.7452，相对比较准确率从 84.1% 提升到 85.5%。">Training on both tasks raises average correlation from 0.7302 to 0.7452 and relative accuracy from 84.1% to 85.5%.</p>
+<div class="qeColumns"><div class="qeChart"><h3>Q-Eval-Abs</h3><span data-zh="绝对评价平均值">Absolute average</span><div class="qeBar"><span data-zh="仅绝对评分">Absolute only</span><b>0.7302</b><div><i style="width:73.02%"></i></div></div><div class="qeBar"><span data-zh="仅相对比较">Relative only</span><b>0.4535</b><div><i style="width:45.35%"></i></div></div><div class="qeBar"><span data-zh="联合训练">Joint training</span><b>0.7452</b><div><i style="width:74.52%"></i></div></div></div><div class="qeChart"><h3>Q-Eval-Rel</h3><span data-zh="相对比较准确率">Relative accuracy</span><div class="qeBar"><span data-zh="仅绝对评分">Absolute only</span><b>72.6%</b><div><i style="width:72.6%"></i></div></div><div class="qeBar"><span data-zh="仅相对比较">Relative only</span><b>84.1%</b><div><i style="width:84.1%"></i></div></div><div class="qeBar"><span data-zh="联合训练">Joint training</span><b>85.5%</b><div><i style="width:85.5%"></i></div></div></div></div>
+</div></section>
+
+<section class="screen qe" id="citation" data-label="Paper and resources" data-label-zh="论文与资源">
+<div class="wrap reveal qeNarrow">
+<div class="kicker">08<i></i><span data-zh="论文与资源">Paper and resources</span></div>
+<h2>Q-Eval+: From Absolute to Relative Quality Evaluation for Text-to-Vision Content</h2>
+<div class="authors"><span>Zicheng Zhang<sup>1</sup></span><span>Shushi Wang<sup>1</sup></span><span>Farong Wen<sup>1</sup></span><span>Chunyi Li<sup>1</sup></span><span>Wei Wang<sup>2</sup></span><span>Xiaoyu Li<sup>2</sup></span><span>Guangtao Zhai<sup>1</sup></span><span>Xiaohong Liu<sup>1</sup></span></div>
+<div class="institutions"><span><sup>1</sup><span data-zh="上海交通大学">Shanghai Jiao Tong University</span></span><span><sup>2</sup><span data-zh="美团">Meituan</span></span></div>
+<a class="journal" href="https://doi.org/10.1109/TPAMI.2026.3751387">IEEE Transactions on Pattern Analysis and Machine Intelligence <strong>(TPAMI)</strong>, 2026</a>
+
+<div class="actions"><a class="link" href="https://doi.org/10.1109/TPAMI.2026.3751387" target="_blank" rel="noopener" data-zh="论文 ↗">Paper ↗</a>
+<a class="link" href="https://github.com/Q-Future/Q-Eval-plus" target="_blank" rel="noopener" data-zh="代码 ↗">Code ↗</a>
+<a class="link" href="https://huggingface.co/datasets/q-future/q-eval-plus" target="_blank" rel="noopener" data-zh="数据集 ↗">Dataset ↗</a><button class="link" data-go="overview" data-zh="回到顶部 ↑">Back to top ↑</button></div>
+<section class="qeAbstract"><p data-zh="Q-Eval+ 结合绝对评分和相对比较，评价生成图像与视频。22 万个样本的 132 万条人工标注分别衡量视觉质量和文本一致性。Q-Evaluator 利用这些标注联合学习两项任务。">Q-Eval+ combines absolute scores and relative comparisons for generated images and videos. Across 220K samples, 1.32M human annotations capture two distinct questions: how good does the content look, and how closely does it follow the prompt? Q-Evaluator learns both tasks from these judgments.</p>
+<details><summary data-zh="完整摘要">Full abstract</summary><p id="abstract" data-zh="文本生成图像和视频的模型正在改变内容创作，但生成结果在实际应用前仍需人工筛查。评价工具既要给出可靠的绝对分数，也要支持模型选择、重排序和在线 A/B 测试所需的细粒度比较。现有基准常将视觉质量与文本一致性混为一谈，对图像和视频的覆盖有限，也缺少系统的成对标注和诊断信息。为此，我们提出 Q-Eval+，用 132 万条人工标注覆盖 22 万个图像和视频样本及样本对。Q-Eval-Abs 在样本和模型两个层面提供视觉质量与文本一致性的平均意见分。Q-Eval-Rel 通过并排偏好和选择式视觉问答，指出哪个样本更好并解释原因。在此基础上，我们开发了统一的多模态评价模型 Q-Evaluator，结合结构化上下文提示词的监督微调与从整体到细节的一致性评价，兼顾绝对评分和相对比较。我们还提出对称准确率和一致率，衡量交换样本顺序后的稳健性。实验表明，与现有开源和专有多模态评价模型相比，Q-Evaluator 的分数与人类判断保持较强相关性，在比较任务上也有竞争力，可用于生成图像和视频的质量控制。">Text-to-vision (T2V) models are rapidly reshaping content creation, yet their outputs still require careful human screening before deployment in real applications. This creates an urgent need for evaluation tools that can 1) assign reliable absolute quality scores and 2) support fine-grained relative comparisons for model selection, reranking, and online A/B testing. Existing T2V benchmarks, however, are often limited by entangled definitions of visual quality and text–vision alignment, narrow coverage of images or videos, and the absence of systematically constructed pairwise and diagnostic annotations. Therefore, we present Q-Eval+, a large-scale dataset to jointly support absolute scoring and relative comparing for T2V content. Q-Eval+ consists of 220K image/video instances with 1.32M human annotations along two key dimensions: Q-Eval-Abs provides MOS-style labels for visual quality and alignment at both instance and model levels, while Q-Eval-Rel offers side-by-side preferences and choice-based VQA questions that reveal not only which instance is better, but also why. On top of Q-Eval+, we develop Q-Evaluator, a unified large multimodal model that bridges absolute and relative assessment through supervised fine-tuning with structured context prompts and a Vague-to-Specific alignment handling strategy. We further introduce symmetric and consistency accuracies to evaluate robustness under pairwise permutations. Extensive experiments show that Q-Evaluator achieves consistently strong correlations with human opinions and competitive comparative accuracy against existing open-source and proprietary LMM-based evaluators, providing a practical foundation for robust T2V quality control. </p></details>
+</section>
+<div class="between"><h3>BibTeX</h3><button data-copy="bib" class="link" data-zh="复制 BibTeX">Copy BibTeX</button></div>
+<pre id="bib">@article{zhang2026qevalplus,
+  title   = {Q-Eval+: From Absolute to Relative Quality Evaluation
+             for Text-to-Vision Content},
+  author  = {Zhang, Zicheng and Wang, Shushi and Wen, Farong and Li, Chunyi and
+             Wang, Wei and Li, Xiaoyu and Zhai, Guangtao and Liu, Xiaohong},
+  journal = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  year    = {2026},
+  doi     = {10.1109/TPAMI.2026.3751387}
+}</pre>
+<small><span data-zh="图表及示例取自 Q-Eval+ 论文与数据集。">Figures and examples from the Q-Eval+ paper and dataset.</span> <a class="link" href="https://huggingface.co/datasets/q-future/q-eval-plus/tree/main/info" target="_blank" rel="noopener" data-zh="标注来源 ↗">Source annotations ↗</a></small>
+<div class="pager" data-paper-nav></div>
+</div></section>
+</body></html>
